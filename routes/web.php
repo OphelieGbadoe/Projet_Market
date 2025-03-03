@@ -27,12 +27,17 @@ use App\Http\Controllers\ArticleController;
 //  })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->middleware(['auth', 'verified'])->name('admin.dashboard');
+Route::get('/admin/users', [AdminController::class, 'Show_Users'])->name('admin.users');
+Route::get('/admin/update', [AdminController::class, 'Update_Users'])->name('admin.addUsers');
 Route::get('/vendeur/dashboard', [VendeurController::class, 'dashboard'])->name('vendeur.dashboard');
 Route::get('/article', [ArticleController::class, 'show'])->name('show_art');
 Route::get('categorie', [CategorieController::class, 'Index'])->name('categorie');
+
+
 Route::post('categorie', [CategorieController::class, 'AddCategorie'])->name('addCategorie');
-// routes/web.php
+
 Route::delete('/categorie/{id}', [CategorieController::class, 'destroy'])->name('categorie.destroy');
+Route::put('/categorie/{id}', [CategorieController::class, 'update'])->name('categorie.update');
 
 
 

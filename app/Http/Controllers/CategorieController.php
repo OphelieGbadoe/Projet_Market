@@ -31,6 +31,7 @@ class CategorieController extends Controller
                 'comment' => $add->comment,
                 'photo' => $add->photo,  // Vous pouvez également renvoyer l'URL de l'image si vous le souhaitez
             ]);
+           
         }
     }
 
@@ -50,4 +51,7 @@ class CategorieController extends Controller
             return redirect()->back()->with('error', 'Catégorie non trouvée');
         }
     }
+
+    
+
 }

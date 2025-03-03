@@ -12,18 +12,14 @@ class AdminController extends Controller
     {
                return view('admin.main');
     }
-    // public function ajout()
-    // {
-    
-    //     return view('admin.ajout');
-    // } 
-    // public function liste()
-    // {
   
-    //     return view('admin.listeMontre');
-    // }
-    // public function vente()
-    // {
-    //           return view('admin.vente');
-// }
+    public function Show_Users()
+    {
+               return view('admin.users');
+    }
+    public function Update_Users()
+    {
+               return view('admin.addUsers');
+    }
+  
 }

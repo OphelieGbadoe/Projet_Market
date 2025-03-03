@@ -13,7 +13,6 @@ return new class extends Migration
     {
         Schema::create('articles', function (Blueprint $table) {
             $table->id();
-            $table->string('photo'); 
             $table->string('name');
             $table->integer('quantity')->default(0);
             $table->float('unity_price')->default(0);

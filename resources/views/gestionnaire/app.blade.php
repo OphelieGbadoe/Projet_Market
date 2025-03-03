@@ -98,6 +98,9 @@
 			color: red;
 			/* Change la couleur de la croix au survol */
 		}
+
+		
+
 	</style>
 
 
@@ -1207,7 +1210,7 @@
 					if (data.success) {
 						// Ajouter la nouvelle catégorie à la table
 						const table = document.getElementById('example3').getElementsByTagName('tbody')[0];
-						const row = table.insertRow(0); // Insertion de la ligne en haut de la table
+						const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
 						row.innerHTML = `
                 <td><img src="${URL.createObjectURL(document.getElementById('category-photo').files[0])}" alt="Photo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;"></td>
                 <td>${data.name}</td>
@@ -1215,7 +1218,7 @@
                 <td>0</td>
                 <td>${data.comment}</td>
                 <td>
-                    <div class="d-flex">
+                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
                         <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
                             <i class="fas fa-pencil-alt"></i>
                         </a>
@@ -1241,27 +1244,41 @@
 	</script>
 
 	<script>
-		const deleteButton = document.getElementById('delete-button');
-		const modal = document.getElementById('confirmation-modal');
-		const cancelButton = document.getElementById('cancel-button');
-		const confirmButton = document.getElementById('confirm-button');
-		const deleteForm = document.getElementById('delete-form');
+		
 
-		// Afficher la modale lorsqu'on clique sur le bouton de suppression
-		deleteButton.addEventListener('click', () => {
-			modal.classList.remove('hidden');
-		});
+		function openDeleteModal(deleteUrl) {
+    // Mettre l'URL de suppression dans un attribut de l'élément de confirmation
+    document.getElementById('confirmDeleteButton').setAttribute('data-url', deleteUrl);
+    // Afficher la modale
+    $('#deleteModal').modal('show');
+}
 
-		// Fermer la modale si l'utilisateur clique sur "Annuler"
-		cancelButton.addEventListener('click', () => {
-			modal.classList.add('hidden');
-		});
+// Soumettre le formulaire après confirmation
+document.getElementById('confirmDeleteButton').addEventListener('click', function() {
+    var url = this.getAttribute('data-url');
+    var deleteForm = document.createElement('form');
+    deleteForm.action = url;
+    deleteForm.method = 'POST';
 
-		// Soumettre le formulaire si l'utilisateur confirme
-		confirmButton.addEventListener('click', () => {
-			deleteForm.submit();
-		});
+    var csrfToken = document.createElement('input');
+    csrfToken.type = 'hidden';
+    csrfToken.name = '_token';
+    csrfToken.value = '{{ csrf_token() }}';  // Laravel CSRF token
+
+    var methodField = document.createElement('input');
+    methodField.type = 'hidden';
+    methodField.name = '_method';
+    methodField.value = 'DELETE';
+
+    deleteForm.appendChild(csrfToken);
+    deleteForm.appendChild(methodField);
+    document.body.appendChild(deleteForm);
+    deleteForm.submit();
+});
+
+
 	</script>
+
 
 
 

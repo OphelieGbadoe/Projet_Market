@@ -30,6 +30,16 @@
                 </ul>
             </div>
 
+            @if($message = Session::get('error'))
+            <div class="alert alert-danger">{{ $message }}</div>
+            @endif
+
+            @if($message = Session::get('success'))
+            <div class="alert alert-success">{{ $message }}</div>
+            @endif
+
+            
+
             <!-- /tab-content -->
             <div class="tab-content" id="myTabContent-2">
                 <div class="tab-pane fade show active" id="withoutSpace" role="tabpanel" aria-labelledby="home-tab-2">
@@ -60,24 +70,15 @@
                                         <td>{{$categorie->comment}}</td>
                                         <td>
                                             <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                                                <a href="#" class="btn btn-primary shadow btn-xs sharp me-1"><i class="fas fa-pencil-alt"></i></a>
+                                                <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+                                                    <i class="fas fa-pencil-alt"></i>
+                                                </a>
 
-                                                <form action=" {{ route('categorie.destroy', $categorie->id) }}" method="POST"
-                                                    onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet enregistrement ?')">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit"
-                                                        class="btn btn-danger shadow btn-xs sharp"
-                                                        aria-label="Delete"><i class="fa fa-trash">
-                                                            <svg class="w-5 h-5" aria-hidden="true" fill="currentColor"
-                                                                viewBox="0 0 20 20">
-
-                                                            </svg>
-                                                        </i>
-                                                    </button>
+                                                <button type="button" class="btn btn-danger shadow btn-xs sharp" onclick="openDeleteModal('{{ route('categorie.destroy', $categorie->id) }}')">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
 
 
-                                                </form>
 
                                             </div>
 
@@ -113,14 +114,10 @@
 
         </td>
 
-        @if($message = Session::get('success'))
-        <div class="alert alert-success">{{ $message }}</div>
-        @endif
-        @if($message = Session::get('error'))
-        <div class="alert alert-danger">{{ $message }}</div>
-        @endif
 
         <form id="category-form" method="POST" action="{{route('addCategorie')}}">
+            @csrf
+
             <div class="mb-3">
                 <label for="category-photo" class="form-label">Photo</label>
                 <input type="file" class="form-control " id="category-photo" name="photo">
@@ -138,6 +135,32 @@
     </div>
 </div>
 
+
+
+
+
+
+
+<!-- Modal de confirmation de suppression -->
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirmation de Suppression</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir supprimer cette catégorie ?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteButton">Supprimer</button>
+
+            </div>
+        </div>
+    </div>
+</div>
 
 
 <!--**********************************
