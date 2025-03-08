@@ -925,7 +925,7 @@
 										<a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 											<div class="header-info2 d-flex align-items-center">
 												<div class="header-media">
-													<img src="{{ asset('images/user.jpg')}}" alt="">
+													<img src="{{ auth()->User()->photo}}" alt="">
 												</div>
 											</div>
 										</a>
@@ -933,7 +933,7 @@
 											<div class="card border-0 mb-0">
 												<div class="card-header py-2">
 													<div class="products">
-														<img src="{{ asset('images/user.jpg')}}" class="avatar avatar-md" alt="">
+													<img src="{{ auth()->User()->photo}}" alt="">
 														<div>
 															<h6>{{ auth()->User()->name }}</h6>
 															<span>{{ auth()->User()->role }}</span>
@@ -1131,7 +1131,70 @@
 	<script src="{{ asset('js/deznav-init.js')}}"></script>
 
 
+<script>
+	// Enregistrement de la catégorie
+	document.getElementById('register').addEventListener('click', function(event) {
+			event.preventDefault(); // Empêche la soumission normale du formulaire
 
+			// Créer un objet FormData avec les données du formulaire
+			const formData = new FormData();
+			formData.append('name', document.getElementById('name').value);
+			formData.append('firstname', document.getElementById('email').value);
+			formData.append('photo', document.getElementById('photo').files[0]);
+			formData.append('address', document.getElementById('address').value);
+
+			// Envoyer les données au serveur via AJAX
+			fetch("{{ route('addUser') }}", {
+					method: "POST",
+					body: formData,
+					headers: {
+						'X-CSRF-TOKEN': '{{ csrf_token() }}', // CSRF token nécessaire pour Laravel
+					}
+				})
+				.then(response => response.json()) // Si la réponse est en JSON
+				.then(data => {
+					// Vérifier si l'ajout a été effectué avec succès
+					if (data.success) {
+						// Ajouter la nouvelle catégorie à la table
+						const table = document.getElementById('example4').getElementsByTagName('tbody')[0];
+						const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
+						row.innerHTML = `
+                <td><img src="${URL.createObjectURL(document.getElementById('photo').files[0])}" alt="Photo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;"></td>
+                <td>${data.name}</td>
+                <td></td>
+                <td>${data.gender}</td>
+                <td>${data.adress}</td>
+                <td>${data.phone}</td>
+                <td>${data.email}</td>
+                <td></td>
+                <td>${data.created_at}</td>
+                <td></td>
+				
+				
+                <td>
+                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
+                        <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+                            <i class="fas fa-pencil-alt"></i>
+                        </a>
+                        <a href="#" class="btn btn-danger shadow btn-xs sharp">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            `;
+
+
+
+					}
+
+					
+				})
+
+				.catch(error => {
+					console.error('Erreur lors de l\'ajout de la catégorie:', error);
+				});
+			})
+</script>
 
 </body>
 

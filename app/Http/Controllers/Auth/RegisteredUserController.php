@@ -10,6 +10,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
@@ -34,24 +35,42 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'firstname' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'integer'],
+            'gender' => ['required', 'string', 'max:255'],
             'address' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        // Créer l'utilisateur
         $user = User::create([
+            'photo' => '',
             'name' => $request->name,
             'firstname' => $request->firstname,
+            'gender' => $request->gender,
             'email' => $request->email,
             'phone' => $request->phone,
             'address' => $request->address,
             'password' => Hash::make($request->password),
         ]);
 
+        // // Vérifier si un fichier photo a été téléchargé
+        if ($request->hasFile('photo')) {
+        //     // Stocker l'image
+         $path = $request->file('photo')->store('public/imagesuser');
+        //     // Ajouter l'URL de l'image à l'utilisateur
+          $user->photo = Storage::url($path);
+         $user->save(); // Sauvegarder les changements
+      }
+
+
+        // Déclencher l'événement "Registered"
         event(new Registered($user));
 
-        Auth::login($user);
-
-        return redirect(RouteServiceProvider::HOME);
+     
+        
+        // Rediriger vers la page d'accueil
+        return redirect(RouteServiceProvider::AUTRE);
     }
 }
+ 
+

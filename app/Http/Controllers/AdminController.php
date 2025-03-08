@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
@@ -21,5 +22,9 @@ class AdminController extends Controller
     {
                return view('admin.addUsers');
     }
-  
+    public function Index()
+    {
+        $users = User::all();
+        return view('admin.users')->with('users', $users);
+    }
 }

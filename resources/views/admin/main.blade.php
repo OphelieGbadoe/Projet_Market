@@ -25,7 +25,7 @@
 									</div>
 									<div class="total-projects ms-3">
 										<h3 class="text-success count">5,652k</h3> 
-										<span>Total Completed</span>
+										<span>Utilisateurs</span>
 									</div>
 								</div>
 							</div>
@@ -44,7 +44,7 @@
 									</div>
 									<div class="total-projects ms-3">
 										<h3 class="text-primary count">585k</h3> 
-										<span>Total In Progress</span>
+										<span>Categories</span>
 									</div>
 								</div>
 							</div>
@@ -63,7 +63,7 @@
 									</div>
 									<div class="total-projects ms-3">
 										<h3 class="text-purple count">5282k</h3> 
-										<span>Total Not Started</span>
+										<span>Articles</span>
 									</div>
 								</div>
 							</div>
@@ -85,7 +85,7 @@
 									</div>
 									<div class="total-projects ms-3">
 										<h3 class="text-danger count">5,855k</h3> 
-										<span>Total Not Started</span>
+										<span>Ventes</span>
 									</div>
 								</div>
 							</div>

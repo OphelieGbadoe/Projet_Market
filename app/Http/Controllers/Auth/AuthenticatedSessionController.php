@@ -29,7 +29,15 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(RouteServiceProvider::HOME);
+       if (Auth::user()->role == 'admin') {
+//     // Rediriger vers la page d'administration
+ return redirect()->route('admin.dashboard');
+} else {
+//     // Rediriger vers une autre page
+   return redirect()->route('vendeur.dashboard');
+ }
+
+        
     }
 
     /**

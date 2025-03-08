@@ -875,7 +875,7 @@
 										<a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 											<div class="header-info2 d-flex align-items-center">
 												<div class="header-media">
-													<img src="{{ asset('images/user.jpg')}}" alt="">
+												<img src="{{ auth()->User()->photo}}" alt="">
 												</div>
 											</div>
 										</a>
@@ -883,10 +883,10 @@
 											<div class="card border-0 mb-0">
 												<div class="card-header py-2">
 													<div class="products">
-														<img src="{{ asset('images/user.jpg')}}" class="avatar avatar-md" alt="">
+													<img src="{{ auth()->User()->photo}}" alt="">
 														<div>
-															<h6></h6>
-															<span></span>	
+														<h6>{{ auth()->User()->name }}</h6>
+														<span>{{ auth()->User()->role }}</span>	
 														</div>	
 													</div>
 												</div>

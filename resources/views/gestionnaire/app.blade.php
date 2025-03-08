@@ -98,9 +98,6 @@
 			color: red;
 			/* Change la couleur de la croix au survol */
 		}
-
-		
-
 	</style>
 
 
@@ -993,8 +990,8 @@
 													<div class="products">
 														<img src="images/user.jpg" class="avatar avatar-md" alt="">
 														<div>
-															<h6>Hanuman Prajapati</h6>
-															<span>Web Designer</span>
+														<h6>{{ auth()->User()->name }}</h6>
+														<span>{{ auth()->User()->role }}</span>
 														</div>
 													</div>
 												</div>
@@ -1179,6 +1176,8 @@
 		// Afficher le formulaire comme un canvas (overlay)
 		document.getElementById('home-tab-2').addEventListener('click', function() {
 			document.getElementById('category-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
+			document.getElementById('but').style.display = 'flex'; // Afficher le formulaire (overlay)
+			document.getElementById('but2').style.display = 'none'; // Afficher le formulaire (overlay)
 		});
 
 		// Fermer le formulaire en cliquant sur la croix
@@ -1187,7 +1186,7 @@
 		});
 
 		// Enregistrement de la catégorie
-		document.getElementById('category-form').addEventListener('submit', function(event) {
+		document.getElementById('but').addEventListener('click', function(event) {
 			event.preventDefault(); // Empêche la soumission normale du formulaire
 
 			// Créer un objet FormData avec les données du formulaire
@@ -1229,14 +1228,19 @@
                 </td>
             `;
 
-						// Réinitialiser et cacher le formulaire
-						document.getElementById('category-form').reset();
-						document.getElementById('category-overlay').style.display = 'none'; // Cacher l'overlay
-					} else {
-						// Afficher une erreur si l'ajout échoue
-						alert('Une erreur est survenue. Essayez à nouveau.');
+
+
 					}
+
+					const divToUse = data.success ? document.getElementById('addCategorySucess') : document.getElementById('addCategoryError')
+					divToUse.style.display = 'block'
+
+					divToUse.innerHTML = data.message
+					// Réinitialiser et cacher le formulaire
+					document.getElementById('category-form').reset();
+					document.getElementById('category-overlay').style.display = 'none'; // Cacher l'overlay
 				})
+
 				.catch(error => {
 					console.error('Erreur lors de l\'ajout de la catégorie:', error);
 				});
@@ -1244,42 +1248,108 @@
 	</script>
 
 	<script>
-		
-
 		function openDeleteModal(deleteUrl) {
-    // Mettre l'URL de suppression dans un attribut de l'élément de confirmation
-    document.getElementById('confirmDeleteButton').setAttribute('data-url', deleteUrl);
-    // Afficher la modale
-    $('#deleteModal').modal('show');
-}
+			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
+			document.getElementById('confirmDeleteButton').setAttribute('data-url', deleteUrl);
+			// Afficher la modale
+			$('#deleteModal').modal('show');
+		}
 
-// Soumettre le formulaire après confirmation
-document.getElementById('confirmDeleteButton').addEventListener('click', function() {
-    var url = this.getAttribute('data-url');
-    var deleteForm = document.createElement('form');
-    deleteForm.action = url;
-    deleteForm.method = 'POST';
+		// Soumettre le formulaire après confirmation
+		document.getElementById('confirmDeleteButton').addEventListener('click', function() {
+			var url = this.getAttribute('data-url');
+			var deleteForm = document.createElement('form');
+			deleteForm.action = url;
+			deleteForm.method = 'POST';
 
-    var csrfToken = document.createElement('input');
-    csrfToken.type = 'hidden';
-    csrfToken.name = '_token';
-    csrfToken.value = '{{ csrf_token() }}';  // Laravel CSRF token
+			var csrfToken = document.createElement('input');
+			csrfToken.type = 'hidden';
+			csrfToken.name = '_token';
+			csrfToken.value = '{{ csrf_token() }}'; // Laravel CSRF token
 
-    var methodField = document.createElement('input');
-    methodField.type = 'hidden';
-    methodField.name = '_method';
-    methodField.value = 'DELETE';
+			var methodField = document.createElement('input');
+			methodField.type = 'hidden';
+			methodField.name = '_method';
+			methodField.value = 'DELETE';
 
-    deleteForm.appendChild(csrfToken);
-    deleteForm.appendChild(methodField);
-    document.body.appendChild(deleteForm);
-    deleteForm.submit();
-});
-
-
+			deleteForm.appendChild(csrfToken);
+			deleteForm.appendChild(methodField);
+			document.body.appendChild(deleteForm);
+			deleteForm.submit();
+		});
 	</script>
 
+<script>
+	// Fonction pour ouvrir le modal de modification et pré-remplir les champs
+function openCategoryEditModal(categorieId) {
+    // Requête Ajax pour récupérer les informations de la catégorie à partir du backend
+    fetch(`/categorie/${categorieId}/edit`)
+        .then(response => response.json())
+        .then(data => {
+            // Remplir les champs du formulaire avec les données de la catégorie
+            document.getElementById('category-name').value = data.name;
+            document.getElementById('category-comment').value = data.comment;
 
+            // Prévoir le champ photo - si vous voulez pré-remplir une image, vous devrez gérer un affichage de l'image
+            // Si vous ne voulez pas modifier l'image, vous pouvez ignorer cela ou laisser un champ vide.
+            // Exemple : afficher l'image actuelle si souhaité
+            if (data.photo) {
+                const imageUrl = `/storage/${data.photo}`;
+                // Afficher l'image dans un endroit approprié dans le formulaire
+                // Vous pouvez ajouter une <img> pour cela si nécessaire
+            }
+
+            // Afficher le formulaire de modification
+            document.getElementById('category-overlay').style.display = 'flex';
+            document.getElementById('category-form').setAttribute('action', `/categorie/${categorieId}`);
+            document.getElementById('but2').style.display = 'inline'; // Montrer le bouton "Modifier"
+            document.getElementById('but').style.display = 'none'; // Cacher le bouton "Enregistrer"
+        })
+        .catch(error => console.error('Erreur lors de la récupération des données :', error));
+}
+
+// Fonction pour fermer le formulaire
+document.getElementById('close-category-form').addEventListener('click', function() {
+    document.getElementById('category-overlay').style.display = 'none';
+});
+
+</script>
+
+
+<script>
+		function openUpdateModal(updateUrl) {
+			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
+			document.getElementById('confirmUpdateButton').setAttribute('data-url', updateUrl);
+			// Afficher la modale
+			$('#updateModal').modal('show');
+		}
+
+		// Soumettre le formulaire après confirmation
+		
+		document.getElementById('confirmUpdateButton').addEventListener('click', function() {
+			
+    // FormData pour envoyer des données multipart (incluant une image)
+    let formData = new FormData();
+    formData.append('name', document.getElementById('category-name').value);
+    formData.append('comment', document.getElementById('category-comment').value);
+    let photoInput = document.getElementById('category-photo');
+    if (photoInput.files[0]) {
+        formData.append('photo', photoInput.files[0]);
+    }
+
+    // Envoi des données via une requête PUT
+    fetch(updateUrl, {
+        method: 'PUT',
+        body: formData,
+    })
+    .then(response => response.json())
+    .then(data => {
+        // Gérer la réponse (ex: afficher un message de succès)
+        console.log('Catégorie mise à jour:', data);
+    })
+    .catch(error => console.error('Erreur lors de la mise à jour:', error));
+});
+	</script>
 
 
 </body>

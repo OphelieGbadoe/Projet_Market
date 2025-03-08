@@ -30,6 +30,7 @@
                 </ul>
             </div>
 
+
             @if($message = Session::get('error'))
             <div class="alert alert-danger">{{ $message }}</div>
             @endif
@@ -38,8 +39,9 @@
             <div class="alert alert-success">{{ $message }}</div>
             @endif
 
-            
 
+            <div class="alert alert-danger" id="addCategoryError" style="display: none;"></div>
+            <div class="alert alert-success" id="addCategorySucess" style="display: none;"></div>
             <!-- /tab-content -->
             <div class="tab-content" id="myTabContent-2">
                 <div class="tab-pane fade show active" id="withoutSpace" role="tabpanel" aria-labelledby="home-tab-2">
@@ -70,19 +72,20 @@
                                         <td>{{$categorie->comment}}</td>
                                         <td>
                                             <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                                                <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
-                                                    <i class="fas fa-pencil-alt"></i>
-                                                </a>
+                                                <div style="display: flex; gap: 1rem; align-items: center" class="flex items-center space-x-4 text-sm"> 
+                                                    <a href="#" class="btn btn-primary shadow btn-xs sharp me-1" onclick="openCategoryEditModal('{{ $categorie->id }}')">
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                    </a>
 
-                                                <button type="button" class="btn btn-danger shadow btn-xs sharp" onclick="openDeleteModal('{{ route('categorie.destroy', $categorie->id) }}')">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
+                                                    <button type="button" class="btn btn-danger shadow btn-xs sharp" onclick="openDeleteModal('{{ route('categorie.destroy', $categorie->id) }}')">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
 
 
 
-                                            </div>
+                                                </div>
 
-                                        </td>
+                                        
                                     </tr>
                                     @endforeach
 
@@ -116,7 +119,8 @@
 
 
         <form id="category-form" method="POST" action="{{route('addCategorie')}}">
-            @csrf
+        @csrf
+       
 
             <div class="mb-3">
                 <label for="category-photo" class="form-label">Photo</label>
@@ -130,12 +134,11 @@
                 <label for="category-comment" class="form-label">Commentaire</label>
                 <textarea class="form-control" id="category-comment" name="comment" rows="3"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <button type="submit" id="but" class="btn btn-primary">Enregistrer</button>
+        
         </form>
     </div>
 </div>
-
-
 
 
 
@@ -156,6 +159,28 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Annuler</button>
                 <button type="button" class="btn btn-danger" id="confirmDeleteButton">Supprimer</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal de confirmation de modification -->
+
+<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="updateModalLabel">Confirmation de modification</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir modifier cette catégorie ?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="confirmUpdateButton">Modifier</button>
 
             </div>
         </div>

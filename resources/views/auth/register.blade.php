@@ -1,42 +1,40 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-   <!--Title-->
-	<title>YashAdmin -Sales Management System Admin Dashboard Bootstrap HTML Template | DexignZone</title>
+    <!--Title-->
+    <title>YashAdmin -Sales Management System Admin Dashboard Bootstrap HTML Template | DexignZone</title>
 
-	<!-- Meta -->
-	<meta charset="utf-8">
-	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="author" content="DexignZone">
-	<meta name="robots" content="index, follow">
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="author" content="DexignZone">
+    <meta name="robots" content="index, follow">
 
-	<meta name="keywords"
-		content="YashAdmin, sales Admin Dashboard, Bootstrap Template, Web Application, sales Management, Responsive Design, User Experience, Customizable, Modern UI, Dashboard Template, Admin Panel, Bootstrap 5, HTML5, CSS3, JavaScript, Analytics, Products, Admin Template, UI Kit, SASS, SCSS, CRM, Analytics, Responsive Dashboard, responsive admin dashboard, sales dashboard, ui kit, web app, Admin Dashboard, Template, Admin, CMS pages, Authentication, FrontEnd Integration, Web Application UI, Bootstrap Framework, User Interface Kit, Financial Dashboard, SASS Integration, Customizable Template, Product Management, HTML5/CSS3, CRM Dashboard, Analytics Dashboard, Admin Dashboard UI, Mobile-Friendly Design, UI Components, Dashboard Widgets, Dashboard Framework, Data Visualization, User Experience (UX), Dashboard Widgets, Real-time Analytics, Cross-Browser Compatibility, Interactive Charts, Product Processing, Performance Optimization, Multi-Purpose Template, Efficient Admin Tools, Task Management, Modern Web Technologies, Product Tracking, Responsive Tables, Dashboard Widgets, Invoice Management, Access Control, Modular Design, Product History, Trend Analysis, User-Friendly Interface">
+    <meta name="keywords"
+        content="YashAdmin, sales Admin Dashboard, Bootstrap Template, Web Application, sales Management, Responsive Design, User Experience, Customizable, Modern UI, Dashboard Template, Admin Panel, Bootstrap 5, HTML5, CSS3, JavaScript, Analytics, Products, Admin Template, UI Kit, SASS, SCSS, CRM, Analytics, Responsive Dashboard, responsive admin dashboard, sales dashboard, ui kit, web app, Admin Dashboard, Template, Admin, CMS pages, Authentication, FrontEnd Integration, Web Application UI, Bootstrap Framework, User Interface Kit, Financial Dashboard, SASS Integration, Customizable Template, Product Management, HTML5/CSS3, CRM Dashboard, Analytics Dashboard, Admin Dashboard UI, Mobile-Friendly Design, UI Components, Dashboard Widgets, Dashboard Framework, Data Visualization, User Experience (UX), Dashboard Widgets, Real-time Analytics, Cross-Browser Compatibility, Interactive Charts, Product Processing, Performance Optimization, Multi-Purpose Template, Efficient Admin Tools, Task Management, Modern Web Technologies, Product Tracking, Responsive Tables, Dashboard Widgets, Invoice Management, Access Control, Modular Design, Product History, Trend Analysis, User-Friendly Interface">
 
-	<meta name="description"
-		content="The Yash Admin Sales Management System is a robust and intuitive platform designed to streamline sales operations and enhance business productivity. This comprehensive admin dashboard offers a feature-rich environment tailored specifically for managing sales processes effectively.With its modern and responsive design, Yash Admin provides a seamless user experience across various devices and screen sizes. The user interface is highly customizable, allowing administrators to tailor the dashboard to their specific needs and branding requirements.">
+    <meta name="description"
+        content="The Yash Admin Sales Management System is a robust and intuitive platform designed to streamline sales operations and enhance business productivity. This comprehensive admin dashboard offers a feature-rich environment tailored specifically for managing sales processes effectively.With its modern and responsive design, Yash Admin provides a seamless user experience across various devices and screen sizes. The user interface is highly customizable, allowing administrators to tailor the dashboard to their specific needs and branding requirements.">
 
-	<meta property="og:title" content="YashAdmin -Sales Management System Admin Dashboard Bootstrap HTML Template | DexignZone">
-	<meta property="og:description"
-		content="The Yash Admin Sales Management System is a robust and intuitive platform designed to streamline sales operations and enhance business productivity. This comprehensive admin dashboard offers a feature-rich environment tailored specifically for managing sales processes effectively.With its modern and responsive design, Yash Admin provides a seamless user experience across various devices and screen sizes. The user interface is highly customizable, allowing administrators to tailor the dashboard to their specific needs and branding requirements.">
-	<meta property="og:image" content="https://yashadmin.dexignzone.com/xhtml/social-image.png">
+    <meta property="og:title" content="YashAdmin -Sales Management System Admin Dashboard Bootstrap HTML Template | DexignZone">
+    <meta property="og:description"
+        content="The Yash Admin Sales Management System is a robust and intuitive platform designed to streamline sales operations and enhance business productivity. This comprehensive admin dashboard offers a feature-rich environment tailored specifically for managing sales processes effectively.With its modern and responsive design, Yash Admin provides a seamless user experience across various devices and screen sizes. The user interface is highly customizable, allowing administrators to tailor the dashboard to their specific needs and branding requirements.">
+    <meta property="og:image" content="https://yashadmin.dexignzone.com/xhtml/social-image.png">
 
-	<meta name="format-detection" content="telephone=no">
+    <meta name="format-detection" content="telephone=no">
 
-	<meta name="twitter:title" content="YashAdmin -Sales Management System Admin Dashboard Bootstrap HTML Template| DexignZone">
-	<meta name="twitter:description"
-		content="The Yash Admin Sales Management System is a robust and intuitive platform designed to streamline sales operations and enhance business productivity. This comprehensive admin dashboard offers a feature-rich environment tailored specifically for managing sales processes effectively.With its modern and responsive design, Yash Admin provides a seamless user experience across various devices and screen sizes. The user interface is highly customizable, allowing administrators to tailor the dashboard to their specific needs and branding requirements.">
-	<meta name="twitter:image" content="https://yashadmin.dexignzone.com/xhtml/social-image.png">
-	<meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="YashAdmin -Sales Management System Admin Dashboard Bootstrap HTML Template| DexignZone">
+    <meta name="twitter:description"
+        content="The Yash Admin Sales Management System is a robust and intuitive platform designed to streamline sales operations and enhance business productivity. This comprehensive admin dashboard offers a feature-rich environment tailored specifically for managing sales processes effectively.With its modern and responsive design, Yash Admin provides a seamless user experience across various devices and screen sizes. The user interface is highly customizable, allowing administrators to tailor the dashboard to their specific needs and branding requirements.">
+    <meta name="twitter:image" content="https://yashadmin.dexignzone.com/xhtml/social-image.png">
+    <meta name="twitter:card" content="summary_large_image">
 
-	<!-- MOBILE SPECIFIC -->
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	
-	<!-- FAVICONS ICON -->
-	<link rel="shortcut icon" type="image/png" href="{{ asset('images/favicon.png')}}">
+    <!-- MOBILE SPECIFIC -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- FAVICONS ICON -->
+    <link rel="shortcut icon" type="image/png" href="{{ asset('images/favicon.png')}}">
     <link href="{{ asset('vendor/bootstrap-select/dist/css/bootstrap-select.min.css')}}" rel="stylesheet">
     <link class="main-css" href="{{ asset('css/style.css')}}" rel="stylesheet">
 
@@ -51,35 +49,60 @@
                         <div class="row no-gutters">
                             <div class="col-xl-12">
                                 <div class="auth-form">
-									<div class="text-center mb-3">
-										<a href="index.html"><img src="{{ asset('images/logo/logo-full.png') }}" alt=""></a>
-									</div>
+                                    <div class="text-center mb-3">
+                                        <a href="index.html"><img src="{{ asset('images/logo/logo-full.png') }}" alt=""></a>
+                                    </div>
                                     <h4 class="text-center mb-4">Sign up your account</h4>
-                                    <form method="POST" action="{{ route('register') }}">
-                                    @csrf
+
+                                    @if($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+
+                                    <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
+                                        @csrf
+                                        <div class="mb-3">
+                                            <label class="mb-1 form-label">Photo</label>
+                                            <input type="file" class="form-control " id="photo" name="photo">
+                                        </div>
                                         <div class="mb-3">
                                             <label class="mb-1 form-label">Name</label>
-                                            <input type="text" class="form-control" placeholder="name" name="name">
+                                            <input type="text" class="form-control" placeholder="name" id="name" name="name">
                                         </div>
                                         <div class="mb-3">
                                             <label class="mb-1 form-label">Firstname</label>
-                                            <input type="text" class="form-control" placeholder="firstname" name="firstname">
+                                            <input type="text" class="form-control" placeholder="firstname" id="firstname" name="firstname">
                                         </div>
                                         <div class="mb-3">
+											<label class="mb-1 form-label">GENRE</label>
+											<select class="default-select form-control" id="gender" name="gender">
+												<option  data-display="Select">selectionner</option>
+												<option value="Masculin">Masculin</option>
+												<option value="Feminin">Feminin</option>
+											
+											</select>
+										</div>
+                                        <div class="mb-3">
                                             <label class="mb-1 form-label">Email</label>
-                                            <input type="text" class="form-control" placeholder="hello@example.com" name="email">
+                                            <input type="text" class="form-control" placeholder="hello@example.com" id="email" name="email">
                                         </div>
                                         <div class="mb-3">
                                             <label class="mb-1 form-label">Phone</label>
-                                            <input type="text" class="form-control" placeholder="phone" name="phone">
+                                            <input type="text" class="form-control" placeholder="phone" id="phone" name="phone">
                                         </div>
                                         <div class="mb-3">
                                             <label class="mb-1 form-label">Address</label>
-                                            <input type="text" class="form-control" placeholder="address"  name="address">
+                                            <input type="text" class="form-control" placeholder="address" id="adress" name="address">
                                         </div>
                                         <div class="mb-3 position-relative">
                                             <label class="form-label" for="dz-password">Password</label>
-                                            <input type="password" id="dz-password" class="form-control"  name="password" >
+                                            <input type="password" id="dz-password" class="form-control" name="password">
                                             <span class="show-pass eye">
                                                 <i class="fa fa-eye-slash"></i>
                                                 <i class="fa fa-eye"></i>
@@ -87,15 +110,15 @@
                                         </div>
                                         <div class="mb-3 position-relative">
                                             <label class="form-label" for="dz-password">Confirm Password</label>
-                                            <input type="password" id="dz-password" class="form-control" name="password_confirmation"  >
+                                            <input type="password" id="dz-password_confirmation" class="form-control" name="password_confirmation">
                                             <span class="show-pass eye">
                                                 <i class="fa fa-eye-slash"></i>
                                                 <i class="fa fa-eye"></i>
                                             </span>
                                         </div>
-                                       
+
                                         <div class="text-center mt-4">
-                                            <button type="submit" class="btn btn-primary btn-block">Sign me up</button>
+                                            <button type="submit" id="register" class="btn btn-primary btn-block">Sign me up</button>
                                         </div>
                                     </form>
                                     <div class="new-account mt-3">
@@ -110,15 +133,16 @@
         </div>
     </div>
 
-<!--**********************************
+    <!--**********************************
 	Scripts
 ***********************************-->
-<!-- Required vendors -->
-<script src="{{ asset('vendor/global/global.min.js') }}"></script>
-<script src="{{ asset('vendor/bootstrap-select/dist/js/bootstrap-select.min.js') }}"></script>
-<script src="{{ asset('js/deznav-init.js') }}"></script>
-<script src="{{ asset('js/custom.min.js') }}"></script>
+    <!-- Required vendors -->
+    <script src="{{ asset('vendor/global/global.min.js') }}"></script>
+    <script src="{{ asset('vendor/bootstrap-select/dist/js/bootstrap-select.min.js') }}"></script>
+    <script src="{{ asset('js/deznav-init.js') }}"></script>
+    <script src="{{ asset('js/custom.min.js') }}"></script>
 
 
 </body>
+
 </html>
