@@ -1132,7 +1132,7 @@
 
 
 <script>
-	// Enregistrement de la catégorie
+	// Enregistrement de l'utilisateur'
 	document.getElementById('register').addEventListener('click', function(event) {
 			event.preventDefault(); // Empêche la soumission normale du formulaire
 
@@ -1195,6 +1195,177 @@
 				});
 			})
 </script>
+
+
+<script>
+		function openDeleteModal(deleteUrl) {
+			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
+			document.getElementById('confirmDeleteButton').setAttribute('data-url', deleteUrl);
+			// Afficher la modale
+			$('#deleteModal').modal('show');
+		}
+
+		// Soumettre le formulaire après confirmation
+		document.getElementById('confirmDeleteButton').addEventListener('click', function() {
+			var url = this.getAttribute('data-url');
+			var deleteForm = document.createElement('form');
+			deleteForm.action = url;
+			deleteForm.method = 'POST';
+
+			var csrfToken = document.createElement('input');
+			csrfToken.type = 'hidden';
+			csrfToken.name = '_token';
+			csrfToken.value = '{{ csrf_token() }}'; // Laravel CSRF token
+
+			var methodField = document.createElement('input');
+			methodField.type = 'hidden';
+			methodField.name = '_method';
+			methodField.value = 'DELETE';
+
+			deleteForm.appendChild(csrfToken);
+			deleteForm.appendChild(methodField);
+			document.body.appendChild(deleteForm);
+			deleteForm.submit();
+		});
+</script>
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		// Afficher le modal d'ajout
+		document.getElementById('home-tab-2').addEventListener('click', function() {
+			document.getElementById('category-overlay').style.display = 'flex';
+			document.getElementById('but').style.display = 'flex'; 
+			document.getElementById('but2').style.display = 'none'; 
+			document.getElementById('category-form').reset(); // Réinitialise le formulaire
+			document.getElementById('category-id').value = ''; // Assure qu'on est en mode "ajout"
+		});
+	
+		// Fermer le modal
+		document.getElementById('close-category-form').addEventListener('click', function() {
+			document.getElementById('category-overlay').style.display = 'none';
+		});
+	
+		// Enregistrement (Ajout / Modification)
+		document.getElementById('but').addEventListener('click', function(event) {
+			event.preventDefault(); // Empêche la soumission classique du formulaire
+	
+			// Récupération des valeurs du formulaire
+			const categoryName = document.getElementById('category-name').value.trim();
+			const categoryComment = document.getElementById('category-comment').value.trim();
+			const categoryPhoto = document.getElementById('category-photo').files[0];
+			const idExist = document.getElementById('category-id').value.trim();
+	
+			if (!categoryName) {
+				alert("Le champ 'Nom de la catégorie' est obligatoire !");
+				return;
+			}
+	
+			let formData = new FormData();
+			formData.append('name', categoryName);
+			formData.append('comment', categoryComment);
+	
+			if (categoryPhoto) {
+				formData.append('photo', categoryPhoto);
+			}
+	
+			let url, method;
+	
+			if (idExist) {
+				// Mode Mise à jour
+				console.log("Mise à jour de la catégorie...");
+				url = `/categorie/${idExist}`;
+				method = 'POST'; // Utilisation de POST avec `_method=PUT`
+				formData.append('_method', 'PUT');
+			} else {
+				// Mode Ajout
+				console.log("Création d'une nouvelle catégorie...");
+				url = "{{ route('addCategorie') }}";
+				method = 'POST';
+			}
+	
+			fetch(url, {
+				method: method,
+				body: formData,
+				headers: {
+					'X-CSRF-TOKEN': '{{ csrf_token() }}',
+					'Accept': 'application/json',
+				}
+			})
+			.then(response => response.json())
+			.then(data => {
+				if (data.success) {
+					console.log('Opération réussie', data);
+	
+					if (idExist) {
+						// ✅ Recharge la page après modification
+						location.reload();
+					} else {
+						// Ajout d'une nouvelle catégorie dans le tableau
+						const table = document.getElementById('example3').getElementsByTagName('tbody')[0];
+						const row = table.insertRow(-1);
+						row.innerHTML = `
+							<td><img src="${categoryPhoto ? URL.createObjectURL(categoryPhoto) : ''}" alt="Photo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;"></td>
+							<td>${data.name}</td>
+							<td>0</td>
+							<td>0</td>
+							<td>${data.comment}</td>
+							<td>
+								<div style="display:flex; gap:1rem; align-items:center">
+									<a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+										<i class="fas fa-pencil-alt"></i>
+									</a>
+									<a href="#" class="btn btn-danger shadow btn-xs sharp">
+										<i class="fa fa-trash"></i>
+									</a>
+								</div>
+							</td>
+						`;
+						location.reload();
+					}
+					const divToUse = data.success ? document.getElementById('addCategorySucess') : document.getElementById('addCategoryError')
+					divToUse.style.display = 'block'
+
+					divToUse.innerHTML = data.message
+	
+					// Fermer le modal et réinitialiser le formulaire
+					document.getElementById('category-form').reset();
+					document.getElementById('category-overlay').style.display = 'none';
+				} else {
+					console.error('Erreur lors de l\'opération', data.message);
+					alert(data.message);
+				}
+			})
+			.catch(error => {
+				console.error('Erreur réseau ou serveur:', error);
+				alert('Une erreur s\'est produite.');
+			});
+		});
+	});
+	</script>
+
+
+<!-- <script>
+		function openUserEditModal(id, name, ) {
+
+			console.log("user Data ", {
+				id,
+				name,
+				
+			})
+			// Set the modal fields with the category data
+			document.getElementById('name').value = name; // Category Name
+			document.getElementById('firstname').value = firstname; // Category Comment
+			document.getElementById('gender').value = gender; // Category Name
+			document.getElementById('email').value = email; // Category Comment
+			document.getElementById('phone').value = phone; // Category Name
+			document.getElementById('addresse').value = address; // Category Comment
+			document.getElementById('role').value = role; // Category Name
+			document.getElementById('statut').value = statut; // Category Comment
+
+		}
+	</script> -->
+
+
 
 </body>
 

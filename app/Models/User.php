@@ -53,7 +53,5 @@ class User extends Authenticatable
     public function factures()
     {
         return $this->hasMany(related: Facture::class);
-
-
 }
 }

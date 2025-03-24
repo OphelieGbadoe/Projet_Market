@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Categorie;
 use Illuminate\Support\Facades\Storage;
 
+
+
 class CategorieController extends Controller
 {
     public function AddCategorie(Request $request)
@@ -62,34 +64,50 @@ class CategorieController extends Controller
 
 public function update(Request $request, $id)
 {
-    // Récupérer la catégorie existante à partir de son ID
-    $categorie = Categorie::findOrFail($id);
+    try {
+        // Find the category or fail if not found
+        $categorie = Categorie::findOrFail($id);
 
-    // Valider les données envoyées dans la requête
-    $validatedData = $request->validate([
-        'name' => 'required|string|max:255',  // Le nom doit être une chaîne et requis
-        'comment' => 'nullable|string',       // Le commentaire est optionnel
-        'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // La photo doit être une image et peut être vide
-    ]);
+        // $categorie->name = $request->input('name');
+        // $categorie->comment = $request->input('comment');
 
-    // Si une nouvelle photo est téléchargée, la traiter et la sauvegarder
-    if ($request->hasFile('photo')) {
-        $imagePath = $request->file('photo')->store('categories', 'public'); // Sauvegarder l'image dans le dossier 'categories'
-        $categorie->photo = $imagePath; // Mettre à jour le chemin de la photo
+        // Validate incoming request data
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'comment' => 'nullable|string',
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Validation for image upload
+            
+        ]);
+
+
+        
+        // If a new photo is uploaded, process and save it
+        if ($request->hasFile('photo')) {
+            $imagePath = $request->file('photo')->store('public/imagesuser'); // Store the image in 'public/categories'
+            $categorie->photo = $imagePath; // Update the photo path in the category
+        }
+
+        // Update the category's name and comment
+        $categorie->name = $validatedData['name'];
+        $categorie->comment = $validatedData['comment'];
+
+        // Save the updated category to the database
+        $categorie->save();
+
+        // Return success response with the updated category data
+        return response()->json([
+            'success' => true,
+            'message' => 'Catégorie mise à jour avec succès!',
+            'categorie' => $categorie, // You can return the updated category data here
+        ]);
+    } catch (\Exception $e) {
+        // If there is an error, log it and return an error response
+        // \Log::error('Error updating category: ' . $e->getMessage());
+        return response()->json([
+            'success' => false,
+            'message' => 'Erreur lors de l\'ajout: ' . $e->getMessage(),
+        ], 500);
     }
-
-    // Mettre à jour les autres informations de la catégorie
-    $categorie->name = $validatedData['name'];
-    $categorie->comment = $validatedData['comment'];
-
-    // Sauvegarder les changements dans la base de données
-    $categorie->save();
-
-    // Retourner une réponse de succès
-    return response()->json([
-        'message' => 'Catégorie mise à jour avec succès!',
-        'categorie' => $categorie
-    ]);
-
 }
+
 }

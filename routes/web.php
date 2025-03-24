@@ -30,16 +30,21 @@ Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->middlewar
 Route::get('/admin/users', [AdminController::class, 'index'])->name('admin.users');
 Route::get('/admin/update', [AdminController::class, 'Update_Users'])->name('admin.addUsers');
 Route::get('/vendeur/dashboard', [VendeurController::class, 'dashboard'])->name('vendeur.dashboard');
-Route::get('/article', [ArticleController::class, 'show'])->name('show_art');
+// Route::get('/article', [ArticleController::class, 'show'])->name('show_art');
 Route::get('categorie', [CategorieController::class, 'Index'])->name('categorie');
+Route::get('article', [ArticleController::class, 'Index'])->name('article');
 // Route::get('categorie', [CategorieController::class, 'Index'])->name('categorie');
 Route::get('/categorie/{id}/edit', [CategorieController::class, 'edit'])->name('categorie.edit');
 // Route pour mettre à jour une catégorie
 Route::put('/categorie/{id}', [CategorieController::class, 'update'])->name('categorie.update');
+Route::put('/user/{id}', [AdminController::class, 'update'])->name('user.update');
 
-Route::post('categorie', [CategorieController::class, 'AddCategorie'])->name('addCategorie');
+Route::post('/categorie', [CategorieController::class, 'AddCategorie'])->name('addCategorie');
+Route::post('/article', [ArticleController::class, 'AddArticle'])->name('addArticle');
 
 Route::delete('/categorie/{id}', [CategorieController::class, 'destroy'])->name('categorie.destroy');
+Route::delete('/article/{id}', [ArticleController::class, 'destroy'])->name('article.destroy');
+Route::delete('/admin/users/{id}', [AdminController::class, 'Suppression'])->name('user.delete');
 
 
 

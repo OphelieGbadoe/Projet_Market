@@ -72,8 +72,8 @@
                                         <td>{{$categorie->comment}}</td>
                                         <td>
                                             <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                                                <div style="display: flex; gap: 1rem; align-items: center" class="flex items-center space-x-4 text-sm"> 
-                                                    <a href="#" class="btn btn-primary shadow btn-xs sharp me-1" onclick="openCategoryEditModal('{{ $categorie->id }}')">
+                                                <div style="display: flex; gap: 1rem; align-items: center" class="flex items-center space-x-4 text-sm">
+                                                    <a href="#" class="btn btn-primary shadow btn-xs sharp me-1" id="update-catgory-btn" onclick="openCategoryEditModal('{{ $categorie->id }}', '{{ $categorie->name }}', '{{ $categorie->comment }}',)">
                                                         <i class="fas fa-pencil-alt"></i>
                                                     </a>
 
@@ -85,7 +85,7 @@
 
                                                 </div>
 
-                                        
+
                                     </tr>
                                     @endforeach
 
@@ -119,8 +119,8 @@
 
 
         <form id="category-form" method="POST" action="{{route('addCategorie')}}">
-        @csrf
-       
+            @csrf
+
 
             <div class="mb-3">
                 <label for="category-photo" class="form-label">Photo</label>
@@ -134,8 +134,9 @@
                 <label for="category-comment" class="form-label">Commentaire</label>
                 <textarea class="form-control" id="category-comment" name="comment" rows="3"></textarea>
             </div>
+            <input type="text" class="form-control" id="category-id" name="name" style="display: none;">
             <button type="submit" id="but" class="btn btn-primary">Enregistrer</button>
-        
+
         </form>
     </div>
 </div>

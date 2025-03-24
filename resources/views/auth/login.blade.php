@@ -54,6 +54,20 @@
 										<a href="index.html"><img src="{{ asset('images/logo/logo-full.png')}}" alt=""></a>
 									</div>
                                     <h4 class="text-center mb-4">Sign up your account</h4>
+
+                                    @if($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
+                                    @if($message = Session::get('error'))
+            <div class="alert alert-danger">{{ $message }}</div>
+            @endif
                                     <form method="POST" action="{{ route('login') }}">
                                     @csrf
                                         <div class="mb-3">

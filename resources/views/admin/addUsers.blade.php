@@ -64,15 +64,15 @@
 									<div class="row">
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">NOM</label>
-											<input type="text" class="form-control" value="">
+											<input type="text" class="form-control" id="name" value="">
 										</div>
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">PRENOMS</label>
-											<input type="text" class="form-control" value="">
+											<input type="text" class="form-control" id="firstname" value="">
 										</div>
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">POSTE</label>
-											<select class="default-select form-control" id="validationCustom05">
+											<select class="default-select form-control" id="role">
 												<option  data-display="Select">selectionner </option>
 												<option value="html">Admin</option>
 												<option value="css">Gestionnaire</option>
@@ -81,11 +81,11 @@
 										</div>
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">ADRESSE</label>
-											<input type="text" class="form-control" value="">
+											<input type="text" class="form-control" id="adresse" value="">
 										</div>
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">GENRE</label>
-											<select class="default-select form-control" id="validationCustom05">
+											<select class="default-select form-control" id="genre">
 												<option  data-display="Select">selectionner</option>
 												<option value="html">Masculin</option>
 												<option value="css">Feminin</option>
@@ -95,21 +95,21 @@
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">DATE D'ENTREE</label>
 											<div class="input-hasicon mb-xl-0 mb-3">
-												<input class="form-control mb-xl-0 mb-3 bt-datepicker" type="date" id="datepicker">
+												<input class="form-control mb-xl-0 mb-3 bt-datepicker" type="date" id="">
 												<div class="icon"><i class="far fa-calendar"></i></div>
 											</div>
 										</div>
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">TELEPHONE</label>
-											<input type="text" class="form-control" placeholder="123456789">
+											<input type="text" class="form-control" id="phone" placeholder="123456789">
 										</div>
 										<div class="col-sm-6 m-b30">
 											<label class="form-label">EMAIL </label>
-											<input type="text" class="form-control" placeholder="ex: admin@gmail.com">
+											<input type="text" class="form-control" id="email" placeholder="ex: admin@gmail.com">
 										</div>
                                         <div class="col-sm-6 m-b30">
 											<label class="form-label">STATUT</label>
-											<select class="default-select form-control" id="validationCustom05">
+											<select class="default-select form-control" id="statut">
 												<option  data-display="Select">selectionner</option>
 												<option value="html">Actif</option>
 												<option value="css">Inactif</option>

@@ -29,13 +29,24 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-       if (Auth::user()->role == 'admin') {
-//     // Rediriger vers la page d'administration
- return redirect()->route('admin.dashboard');
-} else {
-//     // Rediriger vers une autre page
-   return redirect()->route('vendeur.dashboard');
- }
+        
+        if(Auth::user()->statut == 'actif'){
+            if (Auth::user()->role == 'admin') {
+                //     // Rediriger vers la page d'administration
+                 return redirect()->route('admin.dashboard');
+                } else if (Auth::user()->role == 'vendeur'){
+                //     // Rediriger vers une autre page
+                   return redirect()->route('vendeur.dashboard');
+                 }else{
+                    return redirect()->route('categorie');
+                 }
+
+        }else{
+            Auth::logout();
+            return redirect()->back()->with('error', 'Vous n\'êtes pas autorisé à vous connecter');
+        }
+
+       
 
         
     }
@@ -53,4 +64,6 @@ class AuthenticatedSessionController extends Controller
 
         return redirect('/');
     }
+
+   
 }

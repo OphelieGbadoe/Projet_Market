@@ -16,7 +16,13 @@ class facture extends Model
             
      ];
  
-     public function user() {
-         return $this->belongsTo(related: User::class);
-     }
+    
+     public function article()
+     {
+         return $this->hasMany(related: Article::class);
+ }
+
+ public function user() {
+    return $this->belongsTo(related: User::class);
+}
 }

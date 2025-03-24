@@ -74,12 +74,14 @@
 			box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
 		}
 
-		#form-category {
+		#form-category,
+		#form-article {
 			position: relative;
 			/* Nécessaire pour positionner la croix en haut à droite */
 		}
 
-		#close-category-form {
+		#close-category-form,
+		#close-article-form {
 			position: absolute;
 			top: 10px;
 			/* Espace du haut */
@@ -94,7 +96,8 @@
 			cursor: pointer;
 		}
 
-		#close-category-form:hover {
+		#close-category-form:hover,
+		#close-article-form:hover {
 			color: red;
 			/* Change la couleur de la croix au survol */
 		}
@@ -711,7 +714,7 @@
 					<div class="collapse navbar-collapse justify-content-between">
 						<div class="header-left">
 							<div class="dashboard_bar">
-								Basic DataTable
+								BE-MARKET
 							</div>
 						</div>
 						<div class="header-right d-flex align-items-center">
@@ -980,7 +983,7 @@
 										<a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">
 											<div class="header-info2 d-flex align-items-center">
 												<div class="header-media">
-													<img src="images/user.jpg" alt="">
+													<img src="{{ auth()->User()->photo}}" alt="">
 												</div>
 											</div>
 										</a>
@@ -988,10 +991,10 @@
 											<div class="card border-0 mb-0">
 												<div class="card-header py-2">
 													<div class="products">
-														<img src="images/user.jpg" class="avatar avatar-md" alt="">
+														<img src="{{ auth()->User()->photo}}" alt="">
 														<div>
-														<h6>{{ auth()->User()->name }}</h6>
-														<span>{{ auth()->User()->role }}</span>
+															<h6>{{ auth()->User()->name }}</h6>
+															<span>{{ auth()->User()->role }}</span>
 														</div>
 													</div>
 												</div>
@@ -1038,7 +1041,7 @@
 
 														<span class="ms-2">Settings </span>
 													</a>
-													<a href="page-login.html" class="dropdown-item ai-icon">
+													<a href="{{route('logout')}}" class="dropdown-item ai-icon">
 														<svg class="logout-svg" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 															<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
 															<polyline points="16 17 21 12 16 7"></polyline>
@@ -1081,7 +1084,7 @@
 						</a>
 					</li>
 					<li>
-						<a class="" href="javascript:void(0);" aria-expanded="false"><a href="{{ route('show_art') }}" class="nav-text">
+						<a class="" href="javascript:void(0);" aria-expanded="false"><a href="{{ route('article') }}" class="nav-text">
 								<div class="menu-icon">
 									<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 										<g clip-path="url(#clip0_113_177)">
@@ -1172,82 +1175,146 @@
 	</script>
 
 
-	<script>
-		// Afficher le formulaire comme un canvas (overlay)
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		// Afficher le modal d'ajout
 		document.getElementById('home-tab-2').addEventListener('click', function() {
-			document.getElementById('category-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
-			document.getElementById('but').style.display = 'flex'; // Afficher le formulaire (overlay)
-			document.getElementById('but2').style.display = 'none'; // Afficher le formulaire (overlay)
+			document.getElementById('category-overlay').style.display = 'flex';
+			document.getElementById('but').style.display = 'flex'; 
+			document.getElementById('but2').style.display = 'none'; 
+			document.getElementById('category-form').reset(); // Réinitialise le formulaire
+			document.getElementById('category-id').value = ''; // Assure qu'on est en mode "ajout"
 		});
-
-		// Fermer le formulaire en cliquant sur la croix
+	
+		// Fermer le modal
 		document.getElementById('close-category-form').addEventListener('click', function() {
-			document.getElementById('category-overlay').style.display = 'none'; // Cacher l'overlay (fermer le formulaire)
+			document.getElementById('category-overlay').style.display = 'none';
 		});
-
-		// Enregistrement de la catégorie
+	
+		// Enregistrement (Ajout / Modification)
 		document.getElementById('but').addEventListener('click', function(event) {
-			event.preventDefault(); // Empêche la soumission normale du formulaire
-
-			// Créer un objet FormData avec les données du formulaire
-			const formData = new FormData();
-			formData.append('name', document.getElementById('category-name').value);
-			formData.append('comment', document.getElementById('category-comment').value);
-			formData.append('photo', document.getElementById('category-photo').files[0]);
-
-			// Envoyer les données au serveur via AJAX
-			fetch("{{ route('addCategorie') }}", {
-					method: "POST",
-					body: formData,
-					headers: {
-						'X-CSRF-TOKEN': '{{ csrf_token() }}', // CSRF token nécessaire pour Laravel
-					}
-				})
-				.then(response => response.json()) // Si la réponse est en JSON
-				.then(data => {
-					// Vérifier si l'ajout a été effectué avec succès
-					if (data.success) {
-						// Ajouter la nouvelle catégorie à la table
+			event.preventDefault(); // Empêche la soumission classique du formulaire
+	
+			// Récupération des valeurs du formulaire
+			const categoryName = document.getElementById('category-name').value.trim();
+			const categoryComment = document.getElementById('category-comment').value.trim();
+			const categoryPhoto = document.getElementById('category-photo').files[0];
+			const idExist = document.getElementById('category-id').value.trim();
+	
+			if (!categoryName) {
+				alert("Le champ 'Nom de la catégorie' est obligatoire !");
+				return;
+			}
+	
+			let formData = new FormData();
+			formData.append('name', categoryName);
+			formData.append('comment', categoryComment);
+	
+			if (categoryPhoto) {
+				formData.append('photo', categoryPhoto);
+			}
+	
+			let url, method;
+	
+			if (idExist) {
+				// Mode Mise à jour
+				console.log("Mise à jour de la catégorie...");
+				url = `/categorie/${idExist}`;
+				method = 'POST'; // Utilisation de POST avec `_method=PUT`
+				formData.append('_method', 'PUT');
+			} else {
+				// Mode Ajout
+				console.log("Création d'une nouvelle catégorie...");
+				url = "{{ route('addCategorie') }}";
+				method = 'POST';
+			}
+	
+			fetch(url, {
+				method: method,
+				body: formData,
+				headers: {
+					'X-CSRF-TOKEN': '{{ csrf_token() }}',
+					'Accept': 'application/json',
+				}
+			})
+			.then(response => response.json())
+			.then(data => {
+				if (data.success) {
+					console.log('Opération réussie', data);
+	
+					if (idExist) {
+						// ✅ Recharge la page après modification
+						location.reload();
+					} else {
+						// Ajout d'une nouvelle catégorie dans le tableau
 						const table = document.getElementById('example3').getElementsByTagName('tbody')[0];
-						const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
+						const row = table.insertRow(-1);
 						row.innerHTML = `
-                <td><img src="${URL.createObjectURL(document.getElementById('category-photo').files[0])}" alt="Photo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;"></td>
-                <td>${data.name}</td>
-                <td>0</td>
-                <td>0</td>
-                <td>${data.comment}</td>
-                <td>
-                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                        <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
-                            <i class="fas fa-pencil-alt"></i>
-                        </a>
-                        <a href="#" class="btn btn-danger shadow btn-xs sharp">
-                            <i class="fa fa-trash"></i>
-                        </a>
-                    </div>
-                </td>
-            `;
-
-
-
+							<td><img src="${categoryPhoto ? URL.createObjectURL(categoryPhoto) : ''}" alt="Photo" style="width: 50px; height: 50px; object-fit: cover; border-radius: 50%;"></td>
+							<td>${data.name}</td>
+							<td>0</td>
+							<td>0</td>
+							<td>${data.comment}</td>
+							<td>
+								<div style="display:flex; gap:1rem; align-items:center">
+									<a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+										<i class="fas fa-pencil-alt"></i>
+									</a>
+									<a href="#" class="btn btn-danger shadow btn-xs sharp">
+										<i class="fa fa-trash"></i>
+									</a>
+								</div>
+							</td>
+						`;
+						location.reload();
 					}
-
 					const divToUse = data.success ? document.getElementById('addCategorySucess') : document.getElementById('addCategoryError')
 					divToUse.style.display = 'block'
 
 					divToUse.innerHTML = data.message
-					// Réinitialiser et cacher le formulaire
+	
+					// Fermer le modal et réinitialiser le formulaire
 					document.getElementById('category-form').reset();
-					document.getElementById('category-overlay').style.display = 'none'; // Cacher l'overlay
-				})
-
-				.catch(error => {
-					console.error('Erreur lors de l\'ajout de la catégorie:', error);
-				});
+					document.getElementById('category-overlay').style.display = 'none';
+				} else {
+					console.error('Erreur lors de l\'opération', data.message);
+					alert(data.message);
+				}
+			})
+			.catch(error => {
+				console.error('Erreur réseau ou serveur:', error);
+				alert('Une erreur s\'est produite.');
+			});
 		});
+	});
 	</script>
 
-	<script>
+<script>
+		function openCategoryEditModal(id, name, comment, ) {
+
+			console.log("Catgegorie Data ", {
+				id,
+				name,
+				comment,
+			})
+			// Set the modal fields with the category data
+			document.getElementById('category-name').value = name; // Category Name
+			document.getElementById('category-comment').value = comment; // Category Comment
+
+			// Optionally, you can pass the category ID if needed in the form
+			document.getElementById('category-id').value = id;
+
+			// Show the modal
+			document.getElementById('category-overlay').style.display = 'flex';
+		}
+
+		document.getElementById('close-category-form').onclick = function() {
+			document.getElementById('category-overlay').style.display = 'none';
+		}
+	</script>
+	
+
+<script>
 		function openDeleteModal(deleteUrl) {
 			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
 			document.getElementById('confirmDeleteButton').setAttribute('data-url', deleteUrl);
@@ -1277,81 +1344,90 @@
 			document.body.appendChild(deleteForm);
 			deleteForm.submit();
 		});
-	</script>
-
-<script>
-	// Fonction pour ouvrir le modal de modification et pré-remplir les champs
-function openCategoryEditModal(categorieId) {
-    // Requête Ajax pour récupérer les informations de la catégorie à partir du backend
-    fetch(`/categorie/${categorieId}/edit`)
-        .then(response => response.json())
-        .then(data => {
-            // Remplir les champs du formulaire avec les données de la catégorie
-            document.getElementById('category-name').value = data.name;
-            document.getElementById('category-comment').value = data.comment;
-
-            // Prévoir le champ photo - si vous voulez pré-remplir une image, vous devrez gérer un affichage de l'image
-            // Si vous ne voulez pas modifier l'image, vous pouvez ignorer cela ou laisser un champ vide.
-            // Exemple : afficher l'image actuelle si souhaité
-            if (data.photo) {
-                const imageUrl = `/storage/${data.photo}`;
-                // Afficher l'image dans un endroit approprié dans le formulaire
-                // Vous pouvez ajouter une <img> pour cela si nécessaire
-            }
-
-            // Afficher le formulaire de modification
-            document.getElementById('category-overlay').style.display = 'flex';
-            document.getElementById('category-form').setAttribute('action', `/categorie/${categorieId}`);
-            document.getElementById('but2').style.display = 'inline'; // Montrer le bouton "Modifier"
-            document.getElementById('but').style.display = 'none'; // Cacher le bouton "Enregistrer"
-        })
-        .catch(error => console.error('Erreur lors de la récupération des données :', error));
-}
-
-// Fonction pour fermer le formulaire
-document.getElementById('close-category-form').addEventListener('click', function() {
-    document.getElementById('category-overlay').style.display = 'none';
-});
-
 </script>
 
 
+
+
+	<!--ARTICLES-->
+
 <script>
-		function openUpdateModal(updateUrl) {
-			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
-			document.getElementById('confirmUpdateButton').setAttribute('data-url', updateUrl);
-			// Afficher la modale
-			$('#updateModal').modal('show');
-		}
+		// Afficher le formulaire comme un canvas (overlay)
+		document.getElementById('profile-tab-4').addEventListener('click', function() {
+			document.getElementById('article-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
 
-		// Soumettre le formulaire après confirmation
-		
-		document.getElementById('confirmUpdateButton').addEventListener('click', function() {
-			
-    // FormData pour envoyer des données multipart (incluant une image)
-    let formData = new FormData();
-    formData.append('name', document.getElementById('category-name').value);
-    formData.append('comment', document.getElementById('category-comment').value);
-    let photoInput = document.getElementById('category-photo');
-    if (photoInput.files[0]) {
-        formData.append('photo', photoInput.files[0]);
-    }
+		});
 
-    // Envoi des données via une requête PUT
-    fetch(updateUrl, {
-        method: 'PUT',
-        body: formData,
-    })
-    .then(response => response.json())
-    .then(data => {
-        // Gérer la réponse (ex: afficher un message de succès)
-        console.log('Catégorie mise à jour:', data);
-    })
-    .catch(error => console.error('Erreur lors de la mise à jour:', error));
-});
-	</script>
+		// Fermer le formulaire en cliquant sur la croix
+		document.getElementById('close-article-form').addEventListener('click', function() {
+			document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay (fermer le formulaire)
+		});
 
+		// Enregistrement de la catégorie
+		document.getElementById('but').addEventListener('click', function(event) {
+			event.preventDefault(); // Empêche la soumission normale du formulaire
 
+			// Créer un objet FormData avec les données du formulaire
+			const formData = new FormData();
+			formData.append('name', document.getElementById('name').value);
+			formData.append('quantity', document.getElementById('quantity').value);
+			formData.append('unity_price', document.getElementById('unity_price').value);
+			formData.append('total_price', document.getElementById('total_price').value);
+			formData.append('comment', document.getElementById('comment').value);
+			formData.append('categorie', document.getElementById('categorie').value);
+			formData.append('statut', document.getElementById('statut').value);
+
+			// Envoyer les données au serveur via AJAX
+			fetch("{{ route('addArticle') }}", {
+					method: "POST",
+					body: formData,
+					headers: {
+						'X-CSRF-TOKEN': '{{ csrf_token() }}', // CSRF token nécessaire pour Laravel
+					}
+				})
+				.then(response => response.json()) // Si la réponse est en JSON
+				.then(data => {
+					// Vérifier si l'ajout a été effectué avec succès
+					if (data.success) {
+						// Ajouter la nouvelle catégorie à la table
+						const table = document.getElementById('example5').getElementsByTagName('tbody')[0];
+						const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
+						row.innerHTML = `
+						<td></td>
+                <td>${data.name}</td>
+                <td>${data.quantity}</td>
+                <td>${data.unity_price}</td>
+                <td>${data.total_price}</td>
+                <td>${data.comment}</td>
+                <td></td>
+                <td>${data.statut}</td>
+                <td>
+                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
+                        <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+                            <i class="fas fa-pencil-alt"></i>
+                        </a>
+                        <a href="#" class="btn btn-danger shadow btn-xs sharp">
+                            <i class="fa fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            `;
+					}
+
+					const divToUse = data.success ? document.getElementById('addArticleSucess') : document.getElementById('addArticleError')
+					divToUse.style.display = 'block'
+
+					divToUse.innerHTML = data.message
+					// Réinitialiser et cacher le formulaire
+					document.getElementById('article-form').reset();
+					document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay
+				})
+
+				.catch(error => {
+					console.error('Erreur lors de l\'ajout de l\'article:', error);
+				});
+		});
+</script>
 </body>
 
 </html>

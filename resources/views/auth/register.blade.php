@@ -55,14 +55,17 @@
                                     <h4 class="text-center mb-4">Sign up your account</h4>
 
                                     @if($errors->any())
-    <div class="alert alert-danger">
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    </div>
-@endif
+                                    <div class="alert alert-danger">
+                                        <ul>
+                                            @foreach($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                            @endforeach
+                                        </ul>
+                                    </div>
+                                    @endif
+
+
+
 
 
                                     <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
@@ -80,14 +83,14 @@
                                             <input type="text" class="form-control" placeholder="firstname" id="firstname" name="firstname">
                                         </div>
                                         <div class="mb-3">
-											<label class="mb-1 form-label">GENRE</label>
-											<select class="default-select form-control" id="gender" name="gender">
-												<option  data-display="Select">selectionner</option>
-												<option value="Masculin">Masculin</option>
-												<option value="Feminin">Feminin</option>
-											
-											</select>
-										</div>
+                                            <label class="mb-1 form-label">GENRE</label>
+                                            <select class="default-select form-control" id="gender" name="gender">
+                                                <option data-display="Select">selectionner</option>
+                                                <option value="Masculin">Masculin</option>
+                                                <option value="Feminin">Feminin</option>
+
+                                            </select>
+                                        </div>
                                         <div class="mb-3">
                                             <label class="mb-1 form-label">Email</label>
                                             <input type="text" class="form-control" placeholder="hello@example.com" id="email" name="email">

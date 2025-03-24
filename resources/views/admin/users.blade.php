@@ -19,6 +19,16 @@
 									</div>
 									
 								</div>
+
+								
+								@if($message = Session::get('error'))
+            <div class="alert alert-danger">{{ $message }}</div>
+            @endif
+
+            @if($message = Session::get('success'))
+            <div class="alert alert-success">{{ $message }}</div>
+            @endif
+
 							   
 									<!-- /tab-content -->	
 									<div class="tab-content" id="myTabContent-2">
@@ -57,8 +67,10 @@
                                                                 <td>{{$user->statut}}</td>
 																<td>
 																	<div class="d-flex">
-																		<a href="{{ route('admin.addUsers') }}" class="btn btn-primary shadow btn-xs sharp me-1"><i class="fas fa-pencil-alt"></i></a>
-																		<a href="#" class="btn btn-danger shadow btn-xs sharp"><i class="fa fa-trash"></i></a>
+																		<a href="{{ route('admin.addUsers') }}" class="btn btn-primary shadow btn-xs sharp me-1" ><i class="fas fa-pencil-alt"></i></a>
+																		<button type="button" class="btn btn-danger shadow btn-xs sharp" onclick="openDeleteModal('{{ route('user.delete', $user->id) }}')">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
 																	</div>												
 																</td>												
 															</tr> 
@@ -78,5 +90,26 @@
 							</div>
 						</div>
                     <!-- Column ends -->
+
+					<!-- Modal de confirmation de suppression -->
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Confirmation de Suppression</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Êtes-vous sûr de vouloir supprimer cet utilisateur ?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteButton">Supprimer</button>
+
+            </div>
+        </div>
+    </div>
+</div>
 
                     @endsection
