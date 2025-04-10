@@ -57,7 +57,7 @@
                                                 src="{{ asset('storage/' . Str::replaceFirst('storage/', '', $user->photo)) }}"
                                                 alt="Image de l'utilisateur'"
                                                 loading="lazy" /> </td>
-																<td>{{$user->name}}</td>
+																<td>{{$user->name.' '. $user->firstname}}</td>
 																<td>{{$user->role}}</td>
 																<td>{{$user->gender}}</td>
 																<td>{{$user->address}}</td>
@@ -67,7 +67,7 @@
                                                                 <td>{{$user->statut}}</td>
 																<td>
 																	<div class="d-flex">
-																		<a href="{{ route('admin.addUsers') }}" class="btn btn-primary shadow btn-xs sharp me-1" ><i class="fas fa-pencil-alt"></i></a>
+																		<a href="{{ route('admin.addUsers', ['id' => $user->id])  }}" class="btn btn-primary shadow btn-xs sharp me-1" ><i class="fas fa-pencil-alt"></i></a>
 																		<button type="button" class="btn btn-danger shadow btn-xs sharp" onclick="openDeleteModal('{{ route('user.delete', $user->id) }}')">
                                                         <i class="fa fa-trash"></i>
                                                     </button>

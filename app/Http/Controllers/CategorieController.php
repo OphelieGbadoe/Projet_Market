@@ -16,6 +16,8 @@ class CategorieController extends Controller
         $add->name = $request->input('name');
         $add->comment = $request->input('comment');
 
+        //Verifier si la categorie existe déjà
+
         $verif = Categorie::where('name', '=', $add->name)->get();
         if ($verif->count() > 0) {
             return response()->json(['success' => false, 'message' => 'Désolé, cette catégorie existe déjà.']);
@@ -26,14 +28,20 @@ class CategorieController extends Controller
                 $add->photo = Storage::url($path);
             }
 
-            $add->save();
+            $categorie = $add->categorie;
+
+            // Mise à jour du nombre total d'articles et du prix total pour la catégorie
+            $categorie->articles_qty = $categorie->article()->sum('quantity');
+            $categorie->total_price = $categorie->article()->sum('total_price');
+            $categorie->save();
+            
 
             return response()->json([
                 'message'=> 'Catégorie ajouée avec succès',
                 'success' => true,
                 'name' => $add->name,
                 'comment' => $add->comment,
-                'photo' => $add->photo,  // Vous pouvez également renvoyer l'URL de l'image si vous le souhaitez
+                'photo' => $add->photo,  
             ]);
            
         }
@@ -41,7 +49,10 @@ class CategorieController extends Controller
 
     public function Index()
     {
-        $categories = Categorie::all();
+        $categories = Categorie::with('article')
+        ->withSum('article as total_quantity', 'quantity') // 👈 additionne les quantities
+        ->withSum('article as total_price', 'total_price') // 👈 optionnel : somme des prix
+        ->get();
         return view('gestionnaire.categorie')->with('categories', $categories);
     }
     public function destroy($id)
@@ -65,44 +76,34 @@ class CategorieController extends Controller
 public function update(Request $request, $id)
 {
     try {
-        // Find the category or fail if not found
+        // chercher la categorie
         $categorie = Categorie::findOrFail($id);
-
-        // $categorie->name = $request->input('name');
-        // $categorie->comment = $request->input('comment');
-
-        // Validate incoming request data
+        // Valider les infos
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'comment' => 'nullable|string',
-            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Validation for image upload
-            
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-
-
         
-        // If a new photo is uploaded, process and save it
+        // processus pour enregistrer une nouvelle photo si on veut changer celle déjà existante
         if ($request->hasFile('photo')) {
-            $imagePath = $request->file('photo')->store('public/imagesuser'); // Store the image in 'public/categories'
-            $categorie->photo = $imagePath; // Update the photo path in the category
+            $imagePath = $request->file('photo')->store('public/imagesuser'); 
+            $categorie->photo = $imagePath;
         }
 
-        // Update the category's name and comment
+        // modif nom et commentaire
         $categorie->name = $validatedData['name'];
         $categorie->comment = $validatedData['comment'];
 
-        // Save the updated category to the database
+        // enregistrer
         $categorie->save();
-
-        // Return success response with the updated category data
+        // retourner la reponse
         return response()->json([
             'success' => true,
             'message' => 'Catégorie mise à jour avec succès!',
-            'categorie' => $categorie, // You can return the updated category data here
+            'categorie' => $categorie,
         ]);
     } catch (\Exception $e) {
-        // If there is an error, log it and return an error response
-        // \Log::error('Error updating category: ' . $e->getMessage());
         return response()->json([
             'success' => false,
             'message' => 'Erreur lors de l\'ajout: ' . $e->getMessage(),
@@ -111,3 +112,10 @@ public function update(Request $request, $id)
 }
 
 }
+
+/*
+// Mise à jour du nombre total d'articles et du prix total pour la catégorie
+$categorie->articles_qty = $categorie->article()->sum('quantity');
+$categorie->total_price = $categorie->article()->sum('total_price');
+$categorie->save();
+*/

@@ -67,8 +67,8 @@
                                                 alt="Image de la catégorie"
                                                 loading="lazy" /> </td>
                                         <td>{{$categorie->name}}</td>
-                                        <td>{{$categorie->articles_qty}}</td>
-                                        <td>{{$categorie->total_price}}</td>
+                                        <td>{{ $categorie->total_quantity ?? 0 }}</td>
+                                        <td>{{ $categorie->total_price ?? 0 }}</td>
                                         <td>{{$categorie->comment}}</td>
                                         <td>
                                             <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">

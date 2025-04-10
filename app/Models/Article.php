@@ -9,21 +9,24 @@ class article extends Model
 {
     use HasFactory;
 
+    
     protected $fillable = [
-     'photo', 
      'name',
      'quantity',
      'unity_price',
      'total_price',
      'comment',
-     'statut'
+     'statut',
+     'categorie_id'
     ];
 
-    public function facture() {
-		return $this->belongsTo(related: Facture::class);
-	}
 
     public function categorie() {
 		return $this->belongsTo(related: Categorie::class);
 	}
+
+  public function factures()
+    {
+        return $this->belongsToMany(Facture::class, 'associations', 'article_id', 'facture_id');
+    }
 }

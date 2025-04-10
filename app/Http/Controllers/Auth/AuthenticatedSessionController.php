@@ -45,9 +45,6 @@ class AuthenticatedSessionController extends Controller
             Auth::logout();
             return redirect()->back()->with('error', 'Vous n\'êtes pas autorisé à vous connecter');
         }
-
-       
-
         
     }
 

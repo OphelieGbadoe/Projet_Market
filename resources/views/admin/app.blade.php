@@ -655,6 +655,7 @@
 				<nav class="navbar navbar-expand">
 					<div class="collapse navbar-collapse justify-content-between">
 						<div class="header-left">
+						<img src="{{ asset('images/LOGO_JOJO_CORRECT.png')}}" height="50px" width="50px" alt="">
 							<div class="dashboard_bar">
 								BE-MARKET
 							</div>
@@ -933,7 +934,7 @@
 											<div class="card border-0 mb-0">
 												<div class="card-header py-2">
 													<div class="products">
-													<img src="{{ auth()->User()->photo}}" alt="">
+														<img src="{{ auth()->User()->photo}}" alt="">
 														<div>
 															<h6>{{ auth()->User()->name }}</h6>
 															<span>{{ auth()->User()->role }}</span>
@@ -1025,40 +1026,41 @@
 							</a>
 						</a>
 					</li>
-					<li><a href="task.html" class="" aria-expanded="false">
-					<a href="{{ route('admin.users') }}">
-							<div class="menu-icon">
-								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<g clip-path="url(#clip0_113_177)">
-										<path d="M17 4H6C4.79111 4 4 4.7 4 6V18C4 19.3 4.79111 20 6 20H18C19.2 20 20 19.3 20 18V7.20711C20 7.0745 19.9473 6.94732 19.8536 6.85355L17 4ZM17 11H7V4H17V11Z" fill="#90959F" />
-										<path opacity="0.3" d="M14.5 4H12.5C12.2239 4 12 4.22386 12 4.5V8.5C12 8.77614 12.2239 9 12.5 9H14.5C14.7761 9 15 8.77614 15 8.5V4.5C15 4.22386 14.7761 4 14.5 4Z" fill="white" />
-									</g>
-									<defs>
-										<clipPath id="clip0_113_177">
-											<rect width="24" height="24" fill="white" />
-										</clipPath>
-									</defs>
-								</svg>
-							</div>
-							<span class="nav-text">UTILISATEURS</span>
+					<li><a class="" aria-expanded="false">
+							<a href="{{ route('admin.users') }}">
+								<div class="menu-icon">
+									<svg viewBox="0 0 24 24" fill="none" width="24px" height="24px" xmlns="http://www.w3.org/2000/svg">
+										<g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+										<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+										<g id="SVGRepo_iconCarrier">
+											<path d="M15.5 7.5C15.5 9.433 13.933 11 12 11C10.067 11 8.5 9.433 8.5 7.5C8.5 5.567 10.067 4 12 4C13.933 4 15.5 5.567 15.5 7.5Z" fill="#1C274C"></path>
+											<path opacity="0.4" d="M19.5 7.5C19.5 8.88071 18.3807 10 17 10C15.6193 10 14.5 8.88071 14.5 7.5C14.5 6.11929 15.6193 5 17 5C18.3807 5 19.5 6.11929 19.5 7.5Z" fill="#1C274C"></path>
+											<path opacity="0.4" d="M4.5 7.5C4.5 8.88071 5.61929 10 7 10C8.38071 10 9.5 8.88071 9.5 7.5C9.5 6.11929 8.38071 5 7 5C5.61929 5 4.5 6.11929 4.5 7.5Z" fill="#1C274C"></path>
+											<path d="M18 16.5C18 18.433 15.3137 20 12 20C8.68629 20 6 18.433 6 16.5C6 14.567 8.68629 13 12 13C15.3137 13 18 14.567 18 16.5Z" fill="#1C274C"></path>
+											<path opacity="0.4" d="M22 16.5C22 17.8807 20.2091 19 18 19C15.7909 19 14 17.8807 14 16.5C14 15.1193 15.7909 14 18 14C20.2091 14 22 15.1193 22 16.5Z" fill="#1C274C"></path>
+											<path opacity="0.4" d="M2 16.5C2 17.8807 3.79086 19 6 19C8.20914 19 10 17.8807 10 16.5C10 15.1193 8.20914 14 6 14C3.79086 14 2 15.1193 2 16.5Z" fill="#1C274C"></path>
+										</g>
+									</svg>
+								</div>
+								<span class="nav-text">UTILISATEURS</span>
+							</a>
 						</a>
-</a>
 					</li>
 					<li><a href="project.html" class="" aria-expanded="false">
-							<div class="menu-icon">
-								<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-									<g clip-path="url(#clip0_115_172)">
-										<path opacity="0.3" fill-rule="evenodd" clip-rule="evenodd" d="M12 4.25933C12.1489 4.25921 12.3 4.29247 12.4426 4.36281C12.6398 4.46014 12.7994 4.61977 12.8967 4.81698L14.9389 8.95491L19.5054 9.61846C20.0519 9.69788 20.4306 10.2053 20.3512 10.7519C20.3196 10.9695 20.2171 11.1706 20.0596 11.3242L16.7553 14.5451L17.5353 19.0931C17.6287 19.6374 17.2631 20.1544 16.7188 20.2478C16.502 20.2849 16.279 20.2496 16.0844 20.1473L12 18V4.25933Z" fill="#4E5566" />
-										<path fill-rule="evenodd" clip-rule="evenodd" d="M12 4.25933V18L7.91559 20.1473C7.42675 20.4043 6.82212 20.2163 6.56512 19.7275C6.46278 19.5328 6.42746 19.3099 6.46464 19.0931L7.24469 14.5451L3.94036 11.3242C3.54487 10.9387 3.53678 10.3055 3.92228 9.91006C4.07579 9.75258 4.27693 9.65009 4.49457 9.61846L9.06104 8.95492L11.1032 4.81699C11.2773 4.46426 11.6316 4.25961 12 4.25933Z" fill="#90959F" />
-									</g>
-									<defs>
-										<clipPath id="clip0_115_172">
-											<rect width="24" height="24" fill="white" />
-										</clipPath>
-									</defs>
-								</svg>
-							</div>
-							<span class="nav-text">VENTES</span>
+							<a href="{{ route('admin.dashboard') }}">
+								<div class="menu-icon">
+									<svg fill="#7d7283" viewBox="0 0 1024 1024" width="24px" height="24px" xmlns="http://www.w3.org/2000/svg" stroke="#7d7283">
+										<g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+										<g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+										<g id="SVGRepo_iconCarrier">
+											<path d="M136.948 908.811c5.657 0 10.24-4.583 10.24-10.24V610.755c0-5.657-4.583-10.24-10.24-10.24h-81.92a10.238 10.238 0 00-10.24 10.24v287.816c0 5.657 4.583 10.24 10.24 10.24h81.92zm0 40.96h-81.92c-28.278 0-51.2-22.922-51.2-51.2V610.755c0-28.278 22.922-51.2 51.2-51.2h81.92c28.278 0 51.2 22.922 51.2 51.2v287.816c0 28.278-22.922 51.2-51.2 51.2zm278.414-40.96c5.657 0 10.24-4.583 10.24-10.24V551.322c0-5.657-4.583-10.24-10.24-10.24h-81.92a10.238 10.238 0 00-10.24 10.24v347.249c0 5.657 4.583 10.24 10.24 10.24h81.92zm0 40.96h-81.92c-28.278 0-51.2-22.922-51.2-51.2V551.322c0-28.278 22.922-51.2 51.2-51.2h81.92c28.278 0 51.2 22.922 51.2 51.2v347.249c0 28.278-22.922 51.2-51.2 51.2zm278.414-40.342c5.657 0 10.24-4.583 10.24-10.24V492.497c0-5.651-4.588-10.24-10.24-10.24h-81.92c-5.652 0-10.24 4.589-10.24 10.24v406.692c0 5.657 4.583 10.24 10.24 10.24h81.92zm0 40.96h-81.92c-28.278 0-51.2-22.922-51.2-51.2V492.497c0-28.271 22.924-51.2 51.2-51.2h81.92c28.276 0 51.2 22.929 51.2 51.2v406.692c0 28.278-22.922 51.2-51.2 51.2zm278.414-40.958c5.657 0 10.24-4.583 10.24-10.24V441.299c0-5.657-4.583-10.24-10.24-10.24h-81.92a10.238 10.238 0 00-10.24 10.24v457.892c0 5.657 4.583 10.24 10.24 10.24h81.92zm0 40.96h-81.92c-28.278 0-51.2-22.922-51.2-51.2V441.299c0-28.278 22.922-51.2 51.2-51.2h81.92c28.278 0 51.2 22.922 51.2 51.2v457.892c0 28.278-22.922 51.2-51.2 51.2zm-6.205-841.902C677.379 271.088 355.268 367.011 19.245 387.336c-11.29.683-19.889 10.389-19.206 21.679s10.389 19.889 21.679 19.206c342.256-20.702 670.39-118.419 964.372-284.046 9.854-5.552 13.342-18.041 7.79-27.896s-18.041-13.342-27.896-7.79z"></path>
+											<path d="M901.21 112.64l102.39.154c11.311.017 20.494-9.138 20.511-20.449s-9.138-20.494-20.449-20.511l-102.39-.154c-11.311-.017-20.494 9.138-20.511 20.449s9.138 20.494 20.449 20.511z"></path>
+											<path d="M983.151 92.251l-.307 101.827c-.034 11.311 9.107 20.508 20.418 20.542s20.508-9.107 20.542-20.418l.307-101.827c.034-11.311-9.107-20.508-20.418-20.542s-20.508 9.107-20.542 20.418z"></path>
+										</g>
+									</svg>
+								</div>
+								<span class="nav-text">VENTES</span>
+							</a>
 						</a>
 					</li>
 
@@ -1131,7 +1133,7 @@
 	<script src="{{ asset('js/deznav-init.js')}}"></script>
 
 
-<script>
+	<!-- <script>
 	// Enregistrement de l'utilisateur'
 	document.getElementById('register').addEventListener('click', function(event) {
 			event.preventDefault(); // Empêche la soumission normale du formulaire
@@ -1191,13 +1193,13 @@
 				})
 
 				.catch(error => {
-					console.error('Erreur lors de l\'ajout de la catégorie:', error);
+					console.error('Erreur lors de l\'ajout de l\'user :', error);
 				});
 			})
-</script>
+</script> -->
 
 
-<script>
+	<script>
 		function openDeleteModal(deleteUrl) {
 			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
 			document.getElementById('confirmDeleteButton').setAttribute('data-url', deleteUrl);
@@ -1227,9 +1229,9 @@
 			document.body.appendChild(deleteForm);
 			deleteForm.submit();
 		});
-</script>
+	</script>
 
-<script>
+	<!-- <script>
 	document.addEventListener('DOMContentLoaded', function () {
 		// Afficher le modal d'ajout
 		document.getElementById('home-tab-2').addEventListener('click', function() {
@@ -1341,29 +1343,37 @@
 			});
 		});
 	});
+	</script> -->
+
+
+	<script>
+		// function openUserEditModal(id, name, role, gender, address, phone, email, statut ) {
+
+		// 	console.log("user Data ", {
+		// 		id,
+		// 		name,
+		// 		role,
+		// 		gender,
+		// 		address,
+		// 		phone,
+		// 		email,
+		// 		statut
+
+		// 	})
+		// 	// Set the modal fields with the category data
+		// 	document.getElementById('name').value = name; // Category Name
+		// 	document.getElementById('firstname').value = firstname; // Category Comment
+		// 	document.getElementById('gender').value = gender; // Category Name
+		// 	document.getElementById('email').value = email; // Category Comment
+		// 	document.getElementById('phone').value = phone; // Category Name
+		// 	document.getElementById('addresse').value = address; // Category Comment
+		// 	document.getElementById('role').value = role; // Category Name
+		// 	document.getElementById('statut').value = statut; // Category Comment
+
+		// }
 	</script>
 
 
-<!-- <script>
-		function openUserEditModal(id, name, ) {
-
-			console.log("user Data ", {
-				id,
-				name,
-				
-			})
-			// Set the modal fields with the category data
-			document.getElementById('name').value = name; // Category Name
-			document.getElementById('firstname').value = firstname; // Category Comment
-			document.getElementById('gender').value = gender; // Category Name
-			document.getElementById('email').value = email; // Category Comment
-			document.getElementById('phone').value = phone; // Category Name
-			document.getElementById('addresse').value = address; // Category Comment
-			document.getElementById('role').value = role; // Category Name
-			document.getElementById('statut').value = statut; // Category Comment
-
-		}
-	</script> -->
 
 
 

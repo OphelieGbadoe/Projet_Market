@@ -3,42 +3,64 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Categorie;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Storage;
 class AdminController extends Controller
 {
     //
 
     public function dashboard()
     {
-               return view('admin.main');
+        $userCount = User::count();
+        $categorieCount = Categorie::count();
+    
+        // Passer cette information à la vue
+        return view('admin.main', compact('userCount', 'categorieCount'));
     }
   
+       
     public function Show_Users()
     {
                return view('admin.users');
     }
-    public function Update_Users()
+    public function Update_Users(Request $request)
     {
-               return view('admin.addUsers');
+        // Vérifier si un ID d'utilisateur est passé dans la requête
+        $user = null;
+        if ($request->has('id')) {
+            $user = User::findOrFail($request->id);
+        }
+        return view('admin.addUsers', compact('user'));
     }
+    
     public function Index()
-    {
-        $users = User::all();
-        return view('admin.users')->with('users', $users);
-    }
+        {
+            $users = User::all();
+            return view('admin.users')->with('users', $users);
+        }
+
+       
+  
 
     public function Suppression($id)
-    {
-        $user = User::find($id);
 
-        if ($user) {
-            $user->delete();
-            return redirect()->back()->with('success', 'Utilisateur supprimé avec succès');
-        } else {
-            return redirect()->back()->with('error', 'Utilisateur non trouvé');
+        {
+            $user = User::find($id);
+
+            if ($user) {
+                $user->delete();
+                return redirect()->back()->with('success', 'Utilisateur supprimé avec succès');
+            } else {
+                return redirect()->back()->with('error', 'Utilisateur non trouvé');
+            }
         }
-    }
+
+        public function edit($id)
+        {
+            $user = User::findOrFail($id);
+            return response()->json($user);
+        }
 
 
     public function update(Request $request, $id)
@@ -46,16 +68,6 @@ class AdminController extends Controller
     try {
         // Find the category or fail if not found
         $user = User::findOrFail($id);
-
-        $user->name = $request->input('name');
-        $user->firstname = $request->input('firstname');
-        $user->gender = $request->input('gender');
-        $user->email = $request->input('email');
-        $user->phone = $request->input('phone');
-        $user->address = $request->input('address');
-        $user->role = $request->input('role');
-        $user->statut = $request->input('statut');
-
         // Validate incoming request data
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
@@ -66,11 +78,16 @@ class AdminController extends Controller
             'address' => 'nullable|string',
             'role' => 'required|string|max:255',
             'statut' => 'required|string|max:255',
-            
+            'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048'
         ]);
 
-
-        // Update the category's name and comment
+         // If a new photo is uploaded, process and save it
+         if ($request->hasFile('photo')) {
+            $imagePath = $request->file('photo')->store('public/imagesuser'); // Store the image in 'public/categories'
+            $user->photo = Storage::url($imagePath); // Update the photo path in the category
+        }
+        
+        // Update the users
         $user->name = $validatedData['name'];
         $user->firstname = $validatedData['firstname'];
         $user->gender = $validatedData['gender'];
@@ -84,11 +101,7 @@ class AdminController extends Controller
         $user->save();
 
         // Return success response with the updated category data
-        return response()->json([
-            'success' => true,
-            'message' => 'Utilisateur mise à jour avec succès!',
-            'categorie' => $user, // You can return the updated category data here
-        ]);
+        return redirect()->route('admin.users');
     } catch (\Exception $e) {
         // If there is an error, log it and return an error response
         // \Log::error('Error updating category: ' . $e->getMessage());

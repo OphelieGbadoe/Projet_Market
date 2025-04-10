@@ -40,7 +40,7 @@
 
 </head>
 
-<body style="background-image:url('images/bg.png'); background-position:center;">
+<body style="background-image:url('images/modern-stationary-collection-arrangement.jpg'); background-position:center; background-size: 100% 100%;">
     <div class="authincation fix-wrapper">
         <div class="container h-100">
             <div class="row justify-content-center h-100 align-items-center">
@@ -52,7 +52,7 @@
                                     <div class="text-center mb-3">
                                         <a href="index.html"><img src="{{ asset('images/logo/logo-full.png') }}" alt=""></a>
                                     </div>
-                                    <h4 class="text-center mb-4">Sign up your account</h4>
+                                    <h4 class="text-center mb-4">INSCRIVEZ-VOUS</h4>
 
                                     @if($errors->any())
                                     <div class="alert alert-danger">
@@ -75,15 +75,15 @@
                                             <input type="file" class="form-control " id="photo" name="photo">
                                         </div>
                                         <div class="mb-3">
-                                            <label class="mb-1 form-label">Name</label>
+                                            <label class="mb-1 form-label">Nom</label>
                                             <input type="text" class="form-control" placeholder="name" id="name" name="name">
                                         </div>
                                         <div class="mb-3">
-                                            <label class="mb-1 form-label">Firstname</label>
+                                            <label class="mb-1 form-label">Prenoms</label>
                                             <input type="text" class="form-control" placeholder="firstname" id="firstname" name="firstname">
                                         </div>
                                         <div class="mb-3">
-                                            <label class="mb-1 form-label">GENRE</label>
+                                            <label class="mb-1 form-label">Genre</label>
                                             <select class="default-select form-control" id="gender" name="gender">
                                                 <option data-display="Select">selectionner</option>
                                                 <option value="Masculin">Masculin</option>
@@ -96,15 +96,15 @@
                                             <input type="text" class="form-control" placeholder="hello@example.com" id="email" name="email">
                                         </div>
                                         <div class="mb-3">
-                                            <label class="mb-1 form-label">Phone</label>
+                                            <label class="mb-1 form-label">Téléphone</label>
                                             <input type="text" class="form-control" placeholder="phone" id="phone" name="phone">
                                         </div>
                                         <div class="mb-3">
-                                            <label class="mb-1 form-label">Address</label>
+                                            <label class="mb-1 form-label">Adresse</label>
                                             <input type="text" class="form-control" placeholder="address" id="adress" name="address">
                                         </div>
                                         <div class="mb-3 position-relative">
-                                            <label class="form-label" for="dz-password">Password</label>
+                                            <label class="form-label" for="dz-password">Mot de passe</label>
                                             <input type="password" id="dz-password" class="form-control" name="password">
                                             <span class="show-pass eye">
                                                 <i class="fa fa-eye-slash"></i>
@@ -112,7 +112,7 @@
                                             </span>
                                         </div>
                                         <div class="mb-3 position-relative">
-                                            <label class="form-label" for="dz-password">Confirm Password</label>
+                                            <label class="form-label" for="dz-password">Confirmer le mot de passe</label>
                                             <input type="password" id="dz-password_confirmation" class="form-control" name="password_confirmation">
                                             <span class="show-pass eye">
                                                 <i class="fa fa-eye-slash"></i>
@@ -121,11 +121,11 @@
                                         </div>
 
                                         <div class="text-center mt-4">
-                                            <button type="submit" id="register" class="btn btn-primary btn-block">Sign me up</button>
+                                            <button type="submit" id="register" class="btn btn-primary btn-block">Je m'inscris</button>
                                         </div>
                                     </form>
                                     <div class="new-account mt-3">
-                                        <p>Already have an account? <a class="text-primary" href="page-login.html">Sign in</a></p>
+                                        <p>Vous avez déjà un compte? <a class="text-primary" href="{{ route('login') }}">Connexion</a></p>
                                     </div>
                                 </div>
                             </div>

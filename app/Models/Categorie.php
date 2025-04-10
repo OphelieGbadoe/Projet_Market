@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class categorie extends Model
 {
     use HasFactory;
-
+    protected $table = 'categories';  
     protected $fillable = [
         'photo',
         'name',
@@ -17,6 +17,6 @@ class categorie extends Model
 
     public function article()
     {
-        return $this->hasMany(related: Article::class);
+        return $this->hasMany( Article::class);
     }
 }

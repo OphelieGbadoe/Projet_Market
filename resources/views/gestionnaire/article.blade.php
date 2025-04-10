@@ -3,7 +3,12 @@
 
 @section('content')
 
+
+<!--**********************************
+            Content body start
+        ***********************************-->
 <div class="content-body">
+	<!-- container starts -->
 
 	<!-- Column starts -->
 	<div class="col-xl-12">
@@ -23,16 +28,16 @@
 
 
 			@if($message = Session::get('error'))
-            <div class="alert alert-danger">{{ $message }}</div>
-            @endif
+			<div class="alert alert-danger">{{ $message }}</div>
+			@endif
 
-            @if($message = Session::get('success'))
-            <div class="alert alert-success">{{ $message }}</div>
-            @endif
+			@if($message = Session::get('success'))
+			<div class="alert alert-success">{{ $message }}</div>
+			@endif
 
 
 			<div class="alert alert-danger" id="addArticleError" style="display: none;"></div>
-            <div class="alert alert-success" id="addArticleSucess" style="display: none;"></div>
+			<div class="alert alert-success" id="addArticleSucess" style="display: none;"></div>
 			<!-- tab-content -->
 			<div class="tab-content" id="myTabContent-4">
 				<div class="tab-pane fade show active" id="leftPosition" role="tabpanel" aria-labelledby="home-tab-4">
@@ -57,44 +62,49 @@
 										<th>Action</th>
 									</tr>
 								</thead>
-												<tbody>
-												@foreach ($articles as $article)
-                                    <tr>
+								<tbody>
+									@foreach ($articles as $article)
+									<tr>
 
 
-                                       <td></td>
-                                        <td>{{$article->name}}</td>
-                                        <td>{{$article->quantity}}</td>
-                                        <td>{{$article->unity_price}}</td>
-                                        <td>{{$article->total_price}}</td>
-                                        <td>{{$article->comment}}</td>
-                                        <td></td>
-                                        <td>{{$article->statut}}</td>
-                                        <td>
-                                            <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                                                <div style="display: flex; gap: 1rem; align-items: center" class="flex items-center space-x-4 text-sm"> 
-                                                    <a href="#" class="btn btn-primary shadow btn-xs sharp me-1" >
-                                                        <i class="fas fa-pencil-alt"></i>
-                                                    </a>
+										<td><div class="custom-control d-inline custom-checkbox">
+												<input type="checkbox" class="form-check-input" id="checkAll" required="">
+												<label class="form-check-label" for="checkAll"></label>
+											</div></td>
+										<td>{{$article->name}}</td>
+										<td>{{$article->quantity}}</td>
+										<td>{{$article->unity_price}}</td>
+										<td>{{$article->total_price}}</td>
+										<td>{{$article->comment}}</td>
+										<td>{{$article->categorie->name ?? 'Non spécifiée'}}</td>
 
-                                                    <button type="button" class="btn btn-danger shadow btn-xs sharp" >
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
+										<td>{{$article->statut}}</td>
+										<td>
+											<div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
+												<div style="display: flex; gap: 1rem; align-items: center" class="flex items-center space-x-4 text-sm">
+													<a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+														<i class="fas fa-pencil-alt"></i>
+													</a>
+
+													<button type="button" class="btn btn-danger shadow btn-xs sharp">
+														<i class="fa fa-trash"></i>
+													</button>
 
 
 
-                                                </div>
+												</div>
+											</div>
+										</td>
 
-                                        
-                                    </tr>
-                                    @endforeach
-												</tbody>
+									</tr>
+									@endforeach
+								</tbody>
 							</table>
 						</div>
 					</div>
 				</div>
 
-				
+
 			</div>
 			<!-- /tab-content -->
 
@@ -110,10 +120,7 @@
 			<!-- Croix en haut à droite -->
 			<button type="button" class="btn-close" id="close-article-form" aria-label="Close"></button>
 
-			</td>
-
-
-			<form id="article-form" method="POST" action="{{route('addArticle')}}">
+			<form id="article-form" method="POST" action="{{route('addArticle')}}" enctype="multipart/form-data">
 				@csrf
 
 				<div class="mb-3">
@@ -130,18 +137,19 @@
 				</div>
 				<div class="mb-3">
 					<label for="total_price" class="form-label">Prix Total</label>
-					<input type="number" class="form-control" id="total_price" name="total_price" required>
+					<input type="number" class="form-control" id="total_price" name="total_price" disabled required>
 				</div>
 
 				<div class="mb-3">
 					<label for="categorie" class="mb-1 form-label">Categorie</label>
-					<select class="default-select form-control" id="categorie" name="categorie">
+					<select class="default-select form-control" id="categorie" name="categorie_id">
 						<option data-display="Select">selectionner</option>
-						<option value="Disponible">Disponible</option>
-						<option value="En rupture">En rupture</option>
-
+						@foreach ($categories as $category)
+						<option value="{{ $category->id }}">{{ $category->name }}</option>
+						@endforeach
 					</select>
 				</div>
+
 				<div class="mb-3">
 					<label for="statut" class="mb-1 form-label">Statut</label>
 					<select class="default-select form-control" id="statut" name="statut">
@@ -183,85 +191,7 @@
 			</div>
 		</div>
 	</div>
-	@endsection
+</div>
+@endsection
 
 
-	<!--ARTICLES-->
-	<script>
-		// Afficher le formulaire comme un canvas (overlay)
-		document.getElementById('profile-tab-4').addEventListener('click', function() {
-			document.getElementById('article-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
-
-		});
-
-		// Fermer le formulaire en cliquant sur la croix
-		document.getElementById('close-article-form').addEventListener('click', function() {
-			document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay (fermer le formulaire)
-		});
-
-		// Enregistrement de la catégorie
-		document.getElementById('but').addEventListener('click', function(event) {
-			event.preventDefault(); // Empêche la soumission normale du formulaire
-
-			// Créer un objet FormData avec les données du formulaire
-			const formData = new FormData();
-			formData.append('name', document.getElementById('name').value);
-			formData.append('quantity', document.getElementById('quantity').value);
-			formData.append('unity_price', document.getElementById('unity_price').value);
-			formData.append('total_price', document.getElementById('total_price').value);
-			formData.append('comment', document.getElementById('comment').value);
-			formData.append('categorie', document.getElementById('categorie').value);
-			formData.append('statut', document.getElementById('statut').value);
-
-			// Envoyer les données au serveur via AJAX
-			fetch("{{ route('addArticle') }}", {
-					method: "POST",
-					body: formData,
-					headers: {
-						'X-CSRF-TOKEN': '{{ csrf_token() }}', // CSRF token nécessaire pour Laravel
-						'Accept': 'application/json',
-					}
-				})
-				.then(response => response.json()) // Si la réponse est en JSON
-				.then(data => {
-					// Vérifier si l'ajout a été effectué avec succès
-					if (data.success) {
-						// Ajouter la nouvelle catégorie à la table
-						const table = document.getElementById('example5').getElementsByTagName('tbody')[0];
-						const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
-						row.innerHTML = `
-						<td></td>
-                <td>${data.name}</td>
-                <td>${data.quantity}</td>
-                <td>${data.unity_price}</td>
-                <td>${data.total_price}</td>
-                <td>${data.comment}</td>
-                <td></td>
-                <td>${data.statut}</td>
-                <td>
-                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                        <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
-                            <i class="fas fa-pencil-alt"></i>
-                        </a>
-                        <a href="#" class="btn btn-danger shadow btn-xs sharp">
-                            <i class="fa fa-trash"></i>
-                        </a>
-                    </div>
-                </td>
-            `;
-					}
-
-					const divToUse = data.success ? document.getElementById('addArticleSucess') : document.getElementById('addArticleError')
-					divToUse.style.display = 'block'
-
-					divToUse.innerHTML = data.message
-					// Réinitialiser et cacher le formulaire
-					document.getElementById('article-form').reset();
-					document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay
-				})
-
-				.catch(error => {
-					console.error('Erreur lors de l\'ajout de l\'article:', error);
-				});
-		});
-	</script>

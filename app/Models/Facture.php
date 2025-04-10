@@ -17,10 +17,10 @@ class facture extends Model
      ];
  
     
-     public function article()
+     public function articles()
      {
-         return $this->hasMany(related: Article::class);
- }
+         return $this->belongsToMany(Article::class, 'associations', 'facture_id', 'article_id');
+     }
 
  public function user() {
     return $this->belongsTo(related: User::class);

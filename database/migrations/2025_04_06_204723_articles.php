@@ -19,8 +19,6 @@ return new class extends Migration
             $table->float('total_price')->default(0);
             $table->longText('comment');
             $table->enum('statut', ['disponible', 'en rupture'])->default('disponible');
-            $table->unsignedBigInteger('facture_id');
-            $table->foreign('facture_id')->references('id')->on('factures');
             $table->unsignedBigInteger('categorie_id');
             $table->foreign('categorie_id')->references('id')->on('categories');
             $table->timestamps();

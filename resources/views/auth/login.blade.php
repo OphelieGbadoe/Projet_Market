@@ -41,7 +41,8 @@
 
 </head>
 
-<body style="background-image: url('{{ asset('images/bg.png') }}'); background-position:center;">
+<body style="background-image:url('images/modern-stationary-collection-arrangement.jpg'); background-position:center; background-size: 100% 100%;">
+
     <div class="authincation fix-wrapper">
         <div class="container h-100">
             <div class="row justify-content-center h-100 align-items-center">
@@ -53,7 +54,7 @@
 									<div class="text-center mb-3">
 										<a href="index.html"><img src="{{ asset('images/logo/logo-full.png')}}" alt=""></a>
 									</div>
-                                    <h4 class="text-center mb-4">Sign up your account</h4>
+                                    <h4 class="text-center mb-4">CONNECTEZ-VOUS A VOTRE COMPTE</h4>
 
                                     @if($errors->any())
     <div class="alert alert-danger">
@@ -72,11 +73,11 @@
                                     @csrf
                                         <div class="mb-3">
                                             <label class="mb-1 form-label">Email</label>
-                                            <input type="text" class="form-control"name="email" placeholder="email">
+                                            <input type="text" class="form-control"name="email" placeholder="">
                                         </div>
                                         
                                         <div class="mb-3 position-relative">
-                                            <label class="form-label" for="dz-password">Password</label>
+                                            <label class="form-label" for="dz-password">Mot de Passe</label>
                                             <input type="password" id="dz-password" class="form-control"  name="password">
                                             <span class="show-pass eye">
                                                 <i class="fa fa-eye-slash"></i>
@@ -87,19 +88,19 @@
                                             <div class="form-group mb-sm-4 mb-1">
                                                 <div class="form-check custom-checkbox ms-1">
                                                     <input type="checkbox" class="form-check-input" id="basic_checkbox_1">
-                                                    <label class="form-check-label" for="basic_checkbox_1">Remember my preference</label>
+                                                    <label class="form-check-label" for="basic_checkbox_1">Se souvenir de moi</label>
                                                 </div>
                                             </div>
                                             <div class="form-group ms-2">
-                                                <a class="text-hover" href="page-forgot-password.html">Forgot Password?</a>
+                                                <a class="text-hover" href="page-forgot-password.html">Mot de passe oublié?</a>
                                             </div>
                                         </div>
                                         <div class="text-center">
-                                            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                                            <button type="submit" class="btn btn-primary btn-block">Connexion</button>
                                         </div>
                                     </form>
                                     <div class="new-account mt-3">
-                                        <p>Already have an account? <a class="text-primary" href="page-register.html">Sign Up</a></p>
+                                        <p>Vous n'avez pas de compte? <a class="text-primary" href="{{route('register')}}">s'inscrire</a></p>
                                     </div>
                                 </div>
                             </div>

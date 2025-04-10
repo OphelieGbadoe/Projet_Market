@@ -35,6 +35,7 @@ Route::get('categorie', [CategorieController::class, 'Index'])->name('categorie'
 Route::get('article', [ArticleController::class, 'Index'])->name('article');
 // Route::get('categorie', [CategorieController::class, 'Index'])->name('categorie');
 Route::get('/categorie/{id}/edit', [CategorieController::class, 'edit'])->name('categorie.edit');
+Route::get('/user/{id}/edit', [AdminController::class, 'edit'])->name('user.edit');
 // Route pour mettre à jour une catégorie
 Route::put('/categorie/{id}', [CategorieController::class, 'update'])->name('categorie.update');
 Route::put('/user/{id}', [AdminController::class, 'update'])->name('user.update');
