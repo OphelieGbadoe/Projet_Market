@@ -4,7 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use App\Models\Categorie;
+use App\Models\Article;
+use App\Models\Facture;
+use App\Models\facture_articles;
 use Illuminate\Http\Request;
+use App\Models\Notification;
+
 use Illuminate\Support\Facades\Storage;
 class AdminController extends Controller
 {
@@ -14,12 +19,21 @@ class AdminController extends Controller
     {
         $userCount = User::count();
         $categorieCount = Categorie::count();
+        $factureCount = Facture::count();
+        $articleCount =  Article::sum('quantity');
+
     
         // Passer cette information à la vue
-        return view('admin.main', compact('userCount', 'categorieCount'));
+        return view('admin.main', compact('userCount', 'categorieCount','articleCount','factureCount', ));
     }
   
-       
+    public function ventes()
+    {
+        $factures = Facture::All();
+        $articles = facture_articles::all();
+               return view('admin.vente', compact('factures','articles'));
+    }
+
     public function Show_Users()
     {
                return view('admin.users');

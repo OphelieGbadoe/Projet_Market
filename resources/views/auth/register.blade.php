@@ -62,11 +62,7 @@
                                             @endforeach
                                         </ul>
                                     </div>
-                                    @endif
-
-
-
-
+                                    @endif 
 
                                     <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data">
                                         @csrf
@@ -91,7 +87,7 @@
 
                                             </select>
                                         </div>
-                                        <div class="mb-3">
+                                        <div class="mb-3"> 
                                             <label class="mb-1 form-label">Email</label>
                                             <input type="text" class="form-control" placeholder="hello@example.com" id="email" name="email">
                                         </div>

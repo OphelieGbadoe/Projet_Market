@@ -47,6 +47,10 @@
 
 	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
 
+	
+	<!-- Flatpickr CSS -->
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
 
 	<style>
 		/* Overlay pour masquer le contenu principal et afficher le formulaire */
@@ -160,556 +164,6 @@
         ***********************************-->
 
 		<!--**********************************
-            Chat box start
-        ***********************************-->
-		<div class="chatbox">
-			<div class="chatbox-close"></div>
-			<div class="custom-tab-1">
-				<ul class="nav nav-tabs">
-					<li class="nav-item">
-						<a class="nav-link" data-bs-toggle="tab" href="#notes">Notes</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link" data-bs-toggle="tab" href="#alerts">Alerts</a>
-					</li>
-					<li class="nav-item">
-						<a class="nav-link active" data-bs-toggle="tab" href="#chat">Chat</a>
-					</li>
-				</ul>
-				<div class="tab-content">
-					<div class="tab-pane fade active show" id="chat" role="tabpanel">
-						<div class="card mb-sm-3 mb-md-0 contacts_card dz-chat-user-box">
-							<div class="card-header chat-list-header text-center">
-								<a href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<rect fill="#000000" x="4" y="11" width="16" height="2" rx="1" />
-											<rect fill="#000000" opacity="1.0" transform="translate(12.000000, 12.000000) rotate(-270.000000) translate(-12.000000, -12.000000) " x="4" y="11" width="16" height="2" rx="1" />
-										</g>
-									</svg></a>
-								<div>
-									<h6 class="mb-1">Chat List</h6>
-									<p class="mb-0">Show All</p>
-								</div>
-								<a href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<rect x="0" y="0" width="24" height="24" />
-											<circle fill="#000000" cx="5" cy="12" r="2" />
-											<circle fill="#000000" cx="12" cy="12" r="2" />
-											<circle fill="#000000" cx="19" cy="12" r="2" />
-										</g>
-									</svg></a>
-							</div>
-							<div class="card-body contacts_body p-0 dz-scroll  " id="DZ_W_Contacts_Body">
-								<ul class="contacts">
-									<li class="name-first-letter">A</li>
-									<li class="active dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/1.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon"></span>
-											</div>
-											<div class="user_info">
-												<span>Archie Parker</span>
-												<p>Kalid is online</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/2.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Alfie Mason</span>
-												<p>Taherah left 7 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/3.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon"></span>
-											</div>
-											<div class="user_info">
-												<span>AharlieKane</span>
-												<p>Sami is online</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/4.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Athan Jacoby</span>
-												<p>Nargis left 30 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="name-first-letter">B</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/5.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Bashid Samim</span>
-												<p>Rashid left 50 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/1.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon"></span>
-											</div>
-											<div class="user_info">
-												<span>Breddie Ronan</span>
-												<p>Kalid is online</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/2.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Ceorge Carson</span>
-												<p>Taherah left 7 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="name-first-letter">D</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/3.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon"></span>
-											</div>
-											<div class="user_info">
-												<span>Darry Parker</span>
-												<p>Sami is online</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/4.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Denry Hunter</span>
-												<p>Nargis left 30 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="name-first-letter">J</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/5.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Jack Ronan</span>
-												<p>Rashid left 50 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/1.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon"></span>
-											</div>
-											<div class="user_info">
-												<span>Jacob Tucker</span>
-												<p>Kalid is online</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/2.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>James Logan</span>
-												<p>Taherah left 7 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/3.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon"></span>
-											</div>
-											<div class="user_info">
-												<span>Joshua Weston</span>
-												<p>Sami is online</p>
-											</div>
-										</div>
-									</li>
-									<li class="name-first-letter">O</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/4.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Oliver Acker</span>
-												<p>Nargis left 30 mins ago</p>
-											</div>
-										</div>
-									</li>
-									<li class="dz-chat-user">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont">
-												<img src="images/avatar/5.jpg" class="rounded-circle user_img" alt="">
-												<span class="online_icon offline"></span>
-											</div>
-											<div class="user_info">
-												<span>Oscar Weston</span>
-												<p>Rashid left 50 mins ago</p>
-											</div>
-										</div>
-									</li>
-								</ul>
-							</div>
-						</div>
-						<div class="card chat dz-chat-history-box d-none">
-							<div class="card-header chat-list-header text-center">
-								<a href="javascript:void(0);" class="dz-chat-history-back">
-									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<polygon points="0 0 24 0 24 24 0 24" />
-											<rect fill="#000000" opacity="0.3" transform="translate(15.000000, 12.000000) scale(-1, 1) rotate(-90.000000) translate(-15.000000, -12.000000) " x="14" y="7" width="2" height="10" rx="1" />
-											<path d="M3.7071045,15.7071045 C3.3165802,16.0976288 2.68341522,16.0976288 2.29289093,15.7071045 C1.90236664,15.3165802 1.90236664,14.6834152 2.29289093,14.2928909 L8.29289093,8.29289093 C8.67146987,7.914312 9.28105631,7.90106637 9.67572234,8.26284357 L15.6757223,13.7628436 C16.0828413,14.136036 16.1103443,14.7686034 15.7371519,15.1757223 C15.3639594,15.5828413 14.7313921,15.6103443 14.3242731,15.2371519 L9.03007346,10.3841355 L3.7071045,15.7071045 Z" fill="#000000" fill-rule="nonzero" transform="translate(9.000001, 11.999997) scale(-1, -1) rotate(90.000000) translate(-9.000001, -11.999997) " />
-										</g>
-									</svg>
-								</a>
-								<div>
-									<h6 class="mb-1">Chat with Khelesh</h6>
-									<p class="mb-0 text-success">Online</p>
-								</div>
-								<div class="dropdown">
-									<a href="javascript:void(0);" data-bs-toggle="dropdown" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-											<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-												<rect x="0" y="0" width="24" height="24" />
-												<circle fill="#000000" cx="5" cy="12" r="2" />
-												<circle fill="#000000" cx="12" cy="12" r="2" />
-												<circle fill="#000000" cx="19" cy="12" r="2" />
-											</g>
-										</svg></a>
-									<ul class="dropdown-menu dropdown-menu-end">
-										<li class="dropdown-item"><i class="fa fa-user-circle text-primary me-2"></i> View profile</li>
-										<li class="dropdown-item"><i class="fa fa-users text-primary me-2"></i> Add to btn-close friends</li>
-										<li class="dropdown-item"><i class="fa fa-plus text-primary me-2"></i> Add to group</li>
-										<li class="dropdown-item"><i class="fa fa-ban text-primary me-2"></i> Block</li>
-									</ul>
-								</div>
-							</div>
-							<div class="card-body msg_card_body dz-scroll" id="DZ_W_Contacts_Body3">
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										Hi, how are you samim?
-										<span class="msg_time">8:40 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-end mb-4">
-									<div class="msg_cotainer_send">
-										Hi Khalid i am good tnx how about you?
-										<span class="msg_time_send">8:55 AM, Today</span>
-									</div>
-									<div class="img_cont_msg">
-										<img src="images/avatar/2.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										I am good too, thank you for your chat template
-										<span class="msg_time">9:00 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-end mb-4">
-									<div class="msg_cotainer_send">
-										You are welcome
-										<span class="msg_time_send">9:05 AM, Today</span>
-									</div>
-									<div class="img_cont_msg">
-										<img src="images/avatar/2.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										I am looking for your next templates
-										<span class="msg_time">9:07 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-end mb-4">
-									<div class="msg_cotainer_send">
-										Ok, thank you have a good day
-										<span class="msg_time_send">9:10 AM, Today</span>
-									</div>
-									<div class="img_cont_msg">
-										<img src="images/avatar/2.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										Bye, see you
-										<span class="msg_time">9:12 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										Hi, how are you samim?
-										<span class="msg_time">8:40 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-end mb-4">
-									<div class="msg_cotainer_send">
-										Hi Khalid i am good tnx how about you?
-										<span class="msg_time_send">8:55 AM, Today</span>
-									</div>
-									<div class="img_cont_msg">
-										<img src="images/avatar/2.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										I am good too, thank you for your chat template
-										<span class="msg_time">9:00 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-end mb-4">
-									<div class="msg_cotainer_send">
-										You are welcome
-										<span class="msg_time_send">9:05 AM, Today</span>
-									</div>
-									<div class="img_cont_msg">
-										<img src="images/avatar/2.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										I am looking for your next templates
-										<span class="msg_time">9:07 AM, Today</span>
-									</div>
-								</div>
-								<div class="d-flex justify-content-end mb-4">
-									<div class="msg_cotainer_send">
-										Ok, thank you have a good day
-										<span class="msg_time_send">9:10 AM, Today</span>
-									</div>
-									<div class="img_cont_msg">
-										<img src="images/avatar/2.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-								</div>
-								<div class="d-flex justify-content-start mb-4">
-									<div class="img_cont_msg">
-										<img src="images/avatar/1.jpg" class="rounded-circle user_img_msg" alt="">
-									</div>
-									<div class="msg_cotainer">
-										Bye, see you
-										<span class="msg_time">9:12 AM, Today</span>
-									</div>
-								</div>
-							</div>
-							<div class="card-footer type_msg">
-								<div class="input-group">
-									<textarea class="form-control" placeholder="Type your message..."></textarea>
-									<div class="input-group-append">
-										<button type="button" class="btn btn-primary"><i class="fa fa-location-arrow"></i></button>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div class="tab-pane fade" id="alerts" role="tabpanel">
-						<div class="card mb-sm-3 mb-md-0 contacts_card">
-							<div class="card-header chat-list-header text-center">
-								<a href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<rect x="0" y="0" width="24" height="24" />
-											<circle fill="#000000" cx="5" cy="12" r="2" />
-											<circle fill="#000000" cx="12" cy="12" r="2" />
-											<circle fill="#000000" cx="19" cy="12" r="2" />
-										</g>
-									</svg></a>
-								<div>
-									<h6 class="mb-1">Notications</h6>
-									<p class="mb-0">Show All</p>
-								</div>
-								<a href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<rect x="0" y="0" width="24" height="24" />
-											<path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="1" />
-											<path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
-										</g>
-									</svg></a>
-							</div>
-							<div class="card-body contacts_body p-0 dz-scroll" id="DZ_W_Contacts_Body1">
-								<ul class="contacts">
-									<li class="name-first-letter">SEVER STATUS</li>
-									<li class="active">
-										<div class="d-flex bd-highlight">
-											<div class="img_cont primary">KK</div>
-											<div class="user_info">
-												<span>David Nester Birthday</span>
-												<p class="text-primary">Today</p>
-											</div>
-										</div>
-									</li>
-									<li class="name-first-letter">SOCIAL</li>
-									<li>
-										<div class="d-flex bd-highlight">
-											<div class="img_cont success">RU</div>
-											<div class="user_info">
-												<span>Perfection Simplified</span>
-												<p>Jame Smith commented on your status</p>
-											</div>
-										</div>
-									</li>
-									<li class="name-first-letter">SEVER STATUS</li>
-									<li>
-										<div class="d-flex bd-highlight">
-											<div class="img_cont primary">AU</div>
-											<div class="user_info">
-												<span>AharlieKane</span>
-												<p>Sami is online</p>
-											</div>
-										</div>
-									</li>
-									<li>
-										<div class="d-flex bd-highlight">
-											<div class="img_cont info">MO</div>
-											<div class="user_info">
-												<span>Athan Jacoby</span>
-												<p>Nargis left 30 mins ago</p>
-											</div>
-										</div>
-									</li>
-								</ul>
-							</div>
-							<div class="card-footer"></div>
-						</div>
-					</div>
-					<div class="tab-pane fade" id="notes">
-						<div class="card mb-sm-3 mb-md-0 note_card">
-							<div class="card-header chat-list-header text-center">
-								<a href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<rect fill="#000000" x="4" y="11" width="16" height="2" rx="1" />
-											<rect fill="#000000" opacity="1.0" transform="translate(12.000000, 12.000000) rotate(-270.000000) translate(-12.000000, -12.000000) " x="4" y="11" width="16" height="2" rx="1" />
-										</g>
-									</svg></a>
-								<div>
-									<h6 class="mb-1">Notes</h6>
-									<p class="mb-0">Add New Nots</p>
-								</div>
-								<a href="javascript:void(0);"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="18px" height="18px" viewBox="0 0 24 24" version="1.1">
-										<g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
-											<rect x="0" y="0" width="24" height="24" />
-											<path d="M14.2928932,16.7071068 C13.9023689,16.3165825 13.9023689,15.6834175 14.2928932,15.2928932 C14.6834175,14.9023689 15.3165825,14.9023689 15.7071068,15.2928932 L19.7071068,19.2928932 C20.0976311,19.6834175 20.0976311,20.3165825 19.7071068,20.7071068 C19.3165825,21.0976311 18.6834175,21.0976311 18.2928932,20.7071068 L14.2928932,16.7071068 Z" fill="#000000" fill-rule="nonzero" opacity="1" />
-											<path d="M11,16 C13.7614237,16 16,13.7614237 16,11 C16,8.23857625 13.7614237,6 11,6 C8.23857625,6 6,8.23857625 6,11 C6,13.7614237 8.23857625,16 11,16 Z M11,18 C7.13400675,18 4,14.8659932 4,11 C4,7.13400675 7.13400675,4 11,4 C14.8659932,4 18,7.13400675 18,11 C18,14.8659932 14.8659932,18 11,18 Z" fill="#000000" fill-rule="nonzero" />
-										</g>
-									</svg></a>
-							</div>
-							<div class="card-body contacts_body p-0 dz-scroll" id="DZ_W_Contacts_Body2">
-								<ul class="contacts">
-									<li class="active">
-										<div class="d-flex bd-highlight">
-											<div class="user_info">
-												<span>New order placed..</span>
-												<p>10 Aug 2020</p>
-											</div>
-											<div class="ms-auto">
-												<a href="javascript:void(0);" class="btn btn-primary btn-xs sharp me-1"><i class="fas fa-pencil-alt"></i></a>
-												<a href="javascript:void(0);" class="btn btn-danger btn-xs sharp"><i class="fa fa-trash"></i></a>
-											</div>
-										</div>
-									</li>
-									<li>
-										<div class="d-flex bd-highlight">
-											<div class="user_info">
-												<span>Youtube, a video-sharing website..</span>
-												<p>10 Aug 2020</p>
-											</div>
-											<div class="ms-auto">
-												<a href="javascript:void(0);" class="btn btn-primary btn-xs sharp me-1"><i class="fas fa-pencil-alt"></i></a>
-												<a href="javascript:void(0);" class="btn btn-danger btn-xs sharp"><i class="fa fa-trash"></i></a>
-											</div>
-										</div>
-									</li>
-									<li>
-										<div class="d-flex bd-highlight">
-											<div class="user_info">
-												<span>john just buy your product..</span>
-												<p>10 Aug 2020</p>
-											</div>
-											<div class="ms-auto">
-												<a href="javascript:void(0);" class="btn btn-primary btn-xs sharp me-1"><i class="fas fa-pencil-alt"></i></a>
-												<a href="javascript:void(0);" class="btn btn-danger btn-xs sharp"><i class="fa fa-trash"></i></a>
-											</div>
-										</div>
-									</li>
-									<li>
-										<div class="d-flex bd-highlight">
-											<div class="user_info">
-												<span>Athan Jacoby</span>
-												<p>10 Aug 2020</p>
-											</div>
-											<div class="ms-auto">
-												<a href="javascript:void(0);" class="btn btn-primary btn-xs sharp me-1"><i class="fas fa-pencil-alt"></i></a>
-												<a href="javascript:void(0);" class="btn btn-danger btn-xs sharp"><i class="fa fa-trash"></i></a>
-											</div>
-										</div>
-									</li>
-								</ul>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!--**********************************
-            Chat box End
-        ***********************************-->
-		<!--**********************************
             Header start
         ***********************************-->
 		<div class="header">
@@ -768,158 +222,35 @@
 									<div class="dropdown-menu dropdown-menu-end">
 										<div id="DZ_W_Notification1" class="widget-media dz-scroll p-2" style="height:380px;">
 											<ul class="timeline">
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2">
-															<img alt="image" width="50" src="images/avatar/1.jpg">
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Dr sultads Send you Photo</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-info">
-															KG
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Resport created successfully</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-success">
-															<i class="fa fa-home"></i>
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Reminder : Treatment Time!</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2">
-															<img alt="image" width="50" src="images/avatar/1.jpg">
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Dr sultads Send you Photo</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-danger">
-															KG
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Resport created successfully</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-primary">
-															<i class="fa fa-home"></i>
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Reminder : Treatment Time!</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2">
-															<img alt="image" width="50" src="images/avatar/1.jpg">
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Dr sultads Send you Photo</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-info">
-															KG
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Resport created successfully</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-success">
-															<i class="fa fa-home"></i>
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Reminder : Treatment Time!</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2">
-															<img alt="image" width="50" src="images/avatar/1.jpg">
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Dr sultads Send you Photo</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-danger">
-															KG
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Resport created successfully</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-												<li>
-													<div class="timeline-panel">
-														<div class="media me-2 media-primary">
-															<i class="fa fa-home"></i>
-														</div>
-														<div class="media-body">
-															<h6 class="mb-1">Reminder : Treatment Time!</h6>
-															<small class="d-block">29 July 2020 - 02:26 PM</small>
-														</div>
-													</div>
-												</li>
-											</ul>
+    @forelse($notifications as $notification)
+        <li>
+            <div class="timeline-panel">
+                <div class="media me-2">
+                    <i class="fa fa-exclamation-triangle text-danger"></i>
+                </div>
+                <div class="media-body">
+                    <h6 class="mb-1">{{ $notification->message }}</h6>
+                    <small class="d-block">il ya {{ $notification->created_at->diffForHumans (null, true) }}</small>
+                </div>
+            </div>
+        </li>
+    @empty
+        <li>
+            <div class="timeline-panel">
+                <div class="media-body">
+                    <h6 class="mb-1">Aucune notification</h6>
+                </div>
+            </div>
+        </li>
+    @endforelse
+</ul>
+
 										</div>
 										<a class="all-notification" href="javascript:void(0);">See all notifications <i class="ti-arrow-end"></i></a>
 									</div>
 								</li>
-								<li class="nav-item dropdown notification_dropdown">
-									<a class="nav-link bell-link" href="javascript:void(0);">
-										<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-											<g clip-path="url(#clip0_1_463)">
-												<path opacity="0.3" fill-rule="evenodd" clip-rule="evenodd" d="M6.5 2H18.5C19.0523 2 19.5 2.44772 19.5 3V13C19.5 13.5523 19.0523 14 18.5 14H6.5C5.94772 14 5.5 13.5523 5.5 13V3C5.5 2.44772 5.94772 2 6.5 2ZM14.3 4C13.6562 4 12.9033 4.72985 12.5 5.2C12.0967 4.72985 11.3438 4 10.7 4C9.5604 4 8.9 4.88887 8.9 6.02016C8.9 7.27339 10.1 8.6 12.5 10C14.9 8.6 16.1 7.3 16.1 6.1C16.1 4.96871 15.4396 4 14.3 4Z" fill="#222B40" />
-												<path fill-rule="evenodd" clip-rule="evenodd" d="M4.29275 6.57254L12.5 12.5L20.7073 6.57254C20.9311 6.41086 21.2437 6.46127 21.4053 6.68514C21.4669 6.77034 21.5 6.87278 21.5 6.97788V17C21.5 18.1046 20.6046 19 19.5 19H5.5C4.39543 19 3.5 18.1046 3.5 17V6.97788C3.5 6.70174 3.72386 6.47788 4 6.47788C4.10511 6.47788 4.20754 6.511 4.29275 6.57254Z" fill="#222B40" />
-											</g>
-											<defs>
-												<clipPath id="clip0_1_463">
-													<rect width="24" height="24" fill="white" transform="translate(0.5)" />
-												</clipPath>
-											</defs>
-										</svg>
-									</a>
-								</li>
+								
+								<!-- calendrier -->
 								<li class="nav-item dropdown notification_dropdown">
 									<a class="nav-link " href="javascript:void(0);" data-bs-toggle="dropdown">
 										<svg width="25" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -930,60 +261,10 @@
 										</svg>
 									</a>
 									<div class="dropdown-menu dropdown-menu-end">
-										<div id="DZ_W_TimeLine02" class="widget-timeline dz-scroll style-1 p-3 height370">
-											<ul class="timeline">
-												<li>
-													<div class="timeline-badge primary"></div>
-													<a class="timeline-panel text-muted" href="javascript:void(0);">
-														<span>10 minutes ago</span>
-														<h6 class="mb-0">Youtube, a video-sharing website, goes live <strong class="text-primary">$500</strong>.</h6>
-													</a>
-												</li>
-												<li>
-													<div class="timeline-badge info">
-													</div>
-													<a class="timeline-panel text-muted" href="javascript:void(0);">
-														<span>20 minutes ago</span>
-														<h6 class="mb-0">New order placed <strong class="text-info">#XF-2356.</strong></h6>
-														<p class="mb-0">Quisque a consequat ante Sit amet magna at volutapt...</p>
-													</a>
-												</li>
-												<li>
-													<div class="timeline-badge danger">
-													</div>
-													<a class="timeline-panel text-muted" href="javascript:void(0);">
-														<span>30 minutes ago</span>
-														<h6 class="mb-0">john just buy your product <strong class="text-warning">Sell $250</strong></h6>
-													</a>
-												</li>
-												<li>
-													<div class="timeline-badge success">
-													</div>
-													<a class="timeline-panel text-muted" href="javascript:void(0);">
-														<span>15 minutes ago</span>
-														<h6 class="mb-0">StumbleUpon is acquired by eBay. </h6>
-													</a>
-												</li>
-												<li>
-													<div class="timeline-badge warning">
-													</div>
-													<a class="timeline-panel text-muted" href="javascript:void(0);">
-														<span>20 minutes ago</span>
-														<h6 class="mb-0">Mashable, a news website and blog, goes live.</h6>
-													</a>
-												</li>
-												<li>
-													<div class="timeline-badge dark">
-													</div>
-													<a class="timeline-panel text-muted" href="javascript:void(0);">
-														<span>20 minutes ago</span>
-														<h6 class="mb-0">Mashable, a news website and blog, goes live.</h6>
-													</a>
-												</li>
-											</ul>
-										</div>
+										<div id="calendar-container" class="form-control"></div>
 									</div>
 								</li>
+
 								<li class="nav-item ps-3">
 									<div class="dropdown header-profile2">
 										<a class="nav-link" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -1332,16 +613,42 @@
 			document.getElementById('but').addEventListener('click', function(event) {
 				event.preventDefault(); // Empêche la soumission classique du formulaire
 
+
+				let estvalid = true;
+
+	const requiredFields = [
+		{name: 'category-name', message: 'Ce champ est obligatoire*'},
+		{name: 'category-comment', message: 'Ce champ est obligatoire*'},
+	];
+
+	requiredFields.forEach(field => {
+		const input = document.getElementById(field.name);
+		const error = document.getElementById(`${field.name}-error`);
+
+		// Nettoyage visuel
+		input.classList.remove('is-invalid');
+		error.style.display = 'none';
+
+		// Vérification
+		if (!input.value || input.value.trim() === '') {
+			input.classList.add('is-invalid');
+			error.textContent = field.message;
+			error.style.display = 'block';
+			isValid = false;
+		}
+	});
+
+	if (!estvalid) {
+		// Empêcher l'envoi s'il y a une erreur
+		return;
+	}
 				// Récupération des valeurs du formulaire
 				const categoryName = document.getElementById('category-name').value.trim();
 				const categoryComment = document.getElementById('category-comment').value.trim();
 				const categoryPhoto = document.getElementById('category-photo').files[0];
 				const idExist = document.getElementById('category-id').value.trim();
 
-				if (!categoryName) {
-					alert("Le champ 'Nom de la catégorie' est obligatoire !");
-					return;
-				}
+				
 
 				let formData = new FormData();
 				formData.append('name', categoryName);
@@ -1426,10 +733,10 @@
 		});
 	</script>
 
-	<script>
+<script>
 		function openCategoryEditModal(id, name, comment, ) {
 
-			console.log("Catgegorie Data ", {
+			console.log("Categorie Data ", {
 				id,
 				name,
 				comment,
@@ -1447,8 +754,9 @@
 
 		document.getElementById('close-category-form').onclick = function() {
 			document.getElementById('category-overlay').style.display = 'none';
+			document.getElementById('category-form').reset();
 		}
-	</script>
+</script>
 
 
 	<script>
@@ -1484,170 +792,216 @@
 	</script>
 
 
-
-
 	<!--ARTICLES-->
 
-	<script>
-		// Afficher le formulaire comme un canvas (overlay)
-		document.getElementById('profile-tab-4').addEventListener('click', function() {
-			document.getElementById('article-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
+<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			// Afficher le formulaire comme un canvas (overlay)
+			document.getElementById('profile-tab-4').addEventListener('click', function() {
+				document.getElementById('article-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
+				document.getElementById('article-form').reset(); // Réinitialise le formulaire
+				document.getElementById('article-id').value = ''; // Assure qu'on est en mode "ajout"
 
-		});
-
-		// Fermer le formulaire en cliquant sur la croix
-		document.getElementById('close-article-form').addEventListener('click', function() {
-			document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay (fermer le formulaire)
-		});
-
-		// Enregistrement de la catégorie
-		document.getElementById('but').addEventListener('click', function(event) {
-			event.preventDefault(); // Empêche la soumission normale du formulaire
-
-			// Créer un objet FormData avec les données du formulaire
-			const formData = new FormData();
-			formData.append('name', document.getElementById('name').value);
-			formData.append('quantity', document.getElementById('quantity').value);
-			formData.append('unity_price', document.getElementById('unity_price').value);
-			formData.append('total_price', document.getElementById('total_price').value);
-			formData.append('comment', document.getElementById('comment').value);
-			formData.append('categorie', document.getElementById('categorie').value);
-			formData.append('statut', document.getElementById('statut').value);
-			
-			// Envoyer les données au serveur via AJAX 	
-			fetch("{{ route('addArticle') }}", {
-					method: 'POST',
-					body: formData,
-					
-					headers: {
-						'X-CSRF-TOKEN': '{{ csrf_token() }}',  // CSRF token nécessaire pour Laravel
-						'Accept': 'application/json',
-					}
-					
-				})
-				.then(response => response.json()) // Si la réponse est en JSON
-				.then(data => {
-					// Vérifier si l'ajout a été effectué avec succès
-					if (data.success) {
-						// Ajouter la nouvelle catégorie à la table
-						const table = document.getElementById('example5').getElementsByTagName('tbody')[0];
-						const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
-						row.innerHTML = `
-						<td></td>
-                <td>${data.name}</td>
-                <td>${data.quantity}</td>
-                <td>${data.unity_price}</td>
-                <td>${data.total_price}</td>
-                <td>${data.comment}</td>
-                 <td></td> <!-- Affichage du nom de la catégorie -->
-                <td>${data.statut}</td>
-                <td>
-                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                        <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
-                            <i class="fas fa-pencil-alt"></i>
-                        </a>
-                        <a href="#" class="btn btn-danger shadow btn-xs sharp">
-                            <i class="fa fa-trash"></i>
-                        </a>
-                    </div>
-                </td>
-            `;
-			location.reload();
-					}
-
-					const divToUse = data.success ? document.getElementById('addArticleSucess') : document.getElementById('addArticleError')
-					divToUse.style.display = 'block'
-
-					divToUse.innerHTML = data.message
-					// Réinitialiser et cacher le formulaire
-					document.getElementById('article-form').reset();
-					document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay
-				})
-
-				.catch(error => {
-					console.error('Erreur lors de l\'ajout de l\'article:', error);
-				});
-		});
-	</script>
-<!--ARTICLES-->
-<!-- <script>
-	// Afficher le formulaire comme un canvas (overlay)
-	document.getElementById('profile-tab-4').addEventListener('click', function() {
-		document.getElementById('article-overlay').style.display = 'flex'; // Afficher le formulaire (overlay)
-
-	});
-
-	// Fermer le formulaire en cliquant sur la croix
-	document.getElementById('close-article-form').addEventListener('click', function() {
-		document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay (fermer le formulaire)
-	});
-
-	// Enregistrement de la catégorie
-	document.getElementById('but').addEventListener('click', function(event) {
-		event.preventDefault(); // Empêche la soumission normale du formulaire
-
-		// Créer un objet FormData avec les données du formulaire
-		const formData = new FormData();
-		formData.append('name', document.getElementById('name').value);
-		formData.append('quantity', document.getElementById('quantity').value);
-		formData.append('unity_price', document.getElementById('unity_price').value);
-		formData.append('total_price', document.getElementById('total_price').value);
-		formData.append('comment', document.getElementById('comment').value);
-		formData.append('categorie', document.getElementById('categorie').value);
-		formData.append('statut', document.getElementById('statut').value);
-
-		// Envoyer les données au serveur via AJAX
-		fetch("{{ route('addArticle') }}", {
-				method: "POST",
-				body: formData,
-				headers: {
-					'X-CSRF-TOKEN': '{{ csrf_token() }}', // CSRF token nécessaire pour Laravel
-					'Accept': 'application/json',
-				}
-			})
-			.then(response => response.json()) // Si la réponse est en JSON
-			.then(data => {
-				// Vérifier si l'ajout a été effectué avec succès
-				if (data.success) {
-					// Ajouter la nouvelle catégorie à la table
-					const table = document.getElementById('example5').getElementsByTagName('tbody')[0];
-					const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
-					row.innerHTML = `
-						<td></td>
-                <td>${data.name}</td>
-                <td>${data.quantity}</td>
-                <td>${data.unity_price}</td>
-                <td>${data.total_price}</td>
-                <td>${data.comment}</td>
-                <td></td>
-                <td>${data.statut}</td>
-                <td>
-                    <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
-                        <a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
-                            <i class="fas fa-pencil-alt"></i>
-                        </a>
-                        <a href="#" class="btn btn-danger shadow btn-xs sharp">
-                            <i class="fa fa-trash"></i>
-                        </a>
-                    </div>
-                </td>
-            `;
-				}
-
-				const divToUse = data.success ? document.getElementById('addArticleSucess') : document.getElementById('addArticleError')
-				divToUse.style.display = 'block'
-
-				divToUse.innerHTML = data.message
-				// Réinitialiser et cacher le formulaire
-				document.getElementById('article-form').reset();
-				document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay
-			})
-
-			.catch(error => {
-				console.error('Erreur lors de l\'ajout de l\'article:', error);
 			});
+
+			// Fermer le formulaire en cliquant sur la croix
+			document.getElementById('close-article-form').addEventListener('click', function() {
+				document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay (fermer le formulaire)
+			});
+
+			// Enregistrement de l'article'
+			document.getElementById('but').addEventListener('click', function(event) {
+				event.preventDefault(); // Empêche la soumission normale du formulaire
+
+				let isValid = true;
+
+	const requiredFields = [
+		{name: 'name', message: 'Ce champ est obligatoire*'},
+		{name: 'quantity', message: 'La quantité est requise*'},
+		{name: 'unity_price', message: 'Le prix unitaire est requis*'},
+		{name: 'comment', message: 'Le commentaire est requis*'},
+		{name: 'categorie', message: 'Veuillez sélectionner une catégorie*'},
+		{name: 'statut', message: 'Le statut est requis*'}
+	];
+
+	requiredFields.forEach(field => {
+		const input = document.getElementById(field.name);
+		const error = document.getElementById(`${field.name}-error`);
+
+		// Nettoyage visuel
+		input.classList.remove('is-invalid');
+		error.style.display = 'none';
+
+		// Vérification
+		if (!input.value || input.value.trim() === '') {
+			input.classList.add('is-invalid');
+			error.textContent = field.message;
+			error.style.display = 'block';
+			isValid = false;
+		}
 	});
-</script> -->
+
+	if (!isValid) {
+		// Empêcher l'envoi s'il y a une erreur
+		return;
+	}
+
+				const idExist = document.getElementById('article-id').value.trim();
+				// Créer un objet FormData avec les données du formulaire
+				const formData = new FormData();
+				formData.append('name', document.getElementById('name').value.trim());
+				formData.append('quantity', document.getElementById('quantity').value.trim());
+				formData.append('unity_price', document.getElementById('unity_price').value.trim());
+				formData.append('total_price', document.getElementById('total_price').value.trim());
+				formData.append('comment', document.getElementById('comment').value.trim());
+				formData.append('categorie', document.getElementById('categorie').value.trim());
+				formData.append('statut', document.getElementById('statut').value.trim());
+
+
+				let url, method;
+
+				if (idExist) {
+					// Mode Mise à jour
+					console.log("Mise à jour de l'article'...");
+					url = `/article/${idExist}`;
+					method = 'POST'; // Utilisation de POST avec `_method=PUT`
+					formData.append('_method', 'PUT');
+				} else {
+					// Mode Ajout
+					console.log("Création de l'article...");
+					url = "{{ route('addArticle') }}";
+					method = 'POST';
+				}
+				
+				// Envoyer les données au serveur via AJAX 	
+				fetch(url, {
+					method: method,
+					body: formData,
+						
+						headers: {
+							'X-CSRF-TOKEN': '{{ csrf_token() }}',  // CSRF token nécessaire pour Laravel
+							'Accept': 'application/json',
+						}
+						
+					})
+					.then(response => response.json()) // Si la réponse est en JSON
+					.then(data => {
+						// Vérifier si l'ajout a été effectué avec succès
+						if (data.success) {
+							console.log('Opération réussie', data);
+
+							if (idExist) {
+								// ✅ Recharge la page après modification
+								location.reload();
+							} else {
+							// Ajouter la nouvelle catégorie à la table
+							const table = document.getElementById('example3').getElementsByTagName('tbody')[0];
+							const row = table.insertRow(-1); // Insertion de la ligne en haut de la table
+							row.innerHTML = `
+							<td></td>
+					<td>${data.name}</td>
+					<td>${data.quantity}</td>
+					<td>${data.unity_price}</td>
+					<td>${data.total_price}</td>
+					<td>${data.comment}</td>
+					<td></td> <!-- Affichage du nom de la catégorie -->
+					<td>${data.statut}</td>
+					<td>
+						<div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
+							<a href="#" class="btn btn-primary shadow btn-xs sharp me-1">
+								<i class="fas fa-pencil-alt"></i>
+							</a>
+							<a href="#" class="btn btn-danger shadow btn-xs sharp">
+								<i class="fa fa-trash"></i>
+							</a>
+						</div>
+					</td>
+				`;
+				location.reload();
+						}
+
+						const divToUse = data.success ? document.getElementById('addArticleSucess') : document.getElementById('addArticleError')
+						divToUse.style.display = 'block'
+
+						divToUse.innerHTML = data.message
+						// Réinitialiser et cacher le formulaire
+						document.getElementById('article-form').reset();
+						document.getElementById('article-overlay').style.display = 'none'; // Cacher l'overlay
+					} else {
+							console.error('Erreur lors de l\'opération', data.message);
+							alert(data.message);
+						}
+					})
+					.catch(error => {
+						console.error('Erreur réseau ou serveur:', error);
+						alert('Une erreur s\'est produite.');
+					});
+			});
+		});
+</script>
+
+<script>
+		function openArticleEditModal(id, name, quantity, unity_price, total_price, comment, categorie, statut ) {
+
+			console.log("Article Data ", {
+				id,
+				name,
+				quantity, unity_price, total_price, comment, categorie, statut ,
+			})
+			// Set the modal fields with the article data
+			document.getElementById('name').value = name;
+			document.getElementById('quantity').value = quantity;
+			document.getElementById('unity_price').value = unity_price;
+			document.getElementById('total_price').value = total_price;
+			document.getElementById('comment').value = comment;
+			document.getElementById('categorie').value = categorie;
+			document.getElementById('statut').value = statut;
+
+			// Optionally, you can pass the article ID if needed in the form
+			document.getElementById('article-id').value = id;
+
+			// Show the modal
+			document.getElementById('article-overlay').style.display = 'flex';
+		}
+
+		document.getElementById('close-article-form').onclick = function() {
+			document.getElementById('article-overlay').style.display = 'none';
+			document.getElementById('article-form').reset();
+		}
+</script>
+
+	
+<script>
+		function openDeleteModal2(deleteUrl) {
+			// Mettre l'URL de suppression dans un attribut de l'élément de confirmation
+			document.getElementById('confirmDeleteButton2').setAttribute('data-url', deleteUrl);
+			// Afficher la modale
+			$('#deleteModal2').modal('show');
+		}
+
+		// Soumettre le formulaire après confirmation
+		document.getElementById('confirmDeleteButton2').addEventListener('click', function() {
+			var url = this.getAttribute('data-url');
+			var deleteForm = document.createElement('form');
+			deleteForm.action = url;
+			deleteForm.method = 'POST';
+
+			var csrfToken = document.createElement('input');
+			csrfToken.type = 'hidden';
+			csrfToken.name = '_token';
+			csrfToken.value = '{{ csrf_token() }}'; // Laravel CSRF token
+
+			var methodField = document.createElement('input');
+			methodField.type = 'hidden';
+			methodField.name = '_method';
+			methodField.value = 'DELETE';
+
+			deleteForm.appendChild(csrfToken);
+			deleteForm.appendChild(methodField);
+			document.body.appendChild(deleteForm);
+			deleteForm.submit();
+		});
+</script>
 
 <script>
 	document.addEventListener('DOMContentLoaded', function () {
@@ -1655,12 +1009,21 @@
 		const unityPriceInput = document.getElementById('unity_price');
 		const totalPriceInput = document.getElementById('total_price');
 
+		 function formatNumber(value) {
+        return new Intl.NumberFormat('fr-FR', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }).format(value);
+    }
+
 		function updateTotalPrice() {
 			const quantity = parseFloat(quantityInput.value) || 0;
 			const unityPrice = parseFloat(unityPriceInput.value) || 0;
 			const total = quantity * unityPrice;
 
-			totalPriceInput.value = total.toFixed(0); // arrondi à 2 décimales
+			totalPriceInput.value = total.toFixed(0); 
+			// Affiche dans le champ désactivé
+        // totalPriceInput.value = formatNumber(total);// arrondi à 2 décimales
 		}
 
 		// Ajout des événements
@@ -1668,6 +1031,37 @@
 		unityPriceInput.addEventListener('input', updateTotalPrice);
 	});
 </script>
+
+
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		const quantityInput = document.getElementById('quantity');
+		const statutInput = document.getElementById('statut');
+
+		function updateStatut() {
+			const quantity = parseFloat(quantityInput.value) || 0;
+
+			if (quantity === 0) {
+				statutInput.value = 'en rupture';
+			} else {
+				statutInput.value = 'disponible';
+			}
+		}
+
+		// Met à jour le statut à chaque modification de la quantité
+		quantityInput.addEventListener('input', updateStatut);
+	});
+</script>
+
+<!-- Flatpickr JS -->
+	<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+	<script>
+		flatpickr("#calendar-container", {
+			inline: true,
+			defaultDate: "today"
+		});
+	</script>
 
 
 </body>

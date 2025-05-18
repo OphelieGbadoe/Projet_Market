@@ -28,12 +28,22 @@ class CategorieController extends Controller
                 $add->photo = Storage::url($path);
             }
 
-            $categorie = $add->categorie;
+            $add->save();
 
-            // Mise à jour du nombre total d'articles et du prix total pour la catégorie
-            $categorie->articles_qty = $categorie->article()->sum('quantity');
-            $categorie->total_price = $categorie->article()->sum('total_price');
-            $categorie->save();
+            // Mise à jour du nombre total d'articles et du prix total pour la catégorie si elle a des articles
+           // Vérifier si la catégorie a des articles associés
+        if ($add->article()->exists()) {
+            // Calculer la somme des quantités et des prix uniquement si des articles existent
+            $add->articles_qty = $add->article()->sum('quantity');
+            $add->total_price = $add->article()->sum('total_price');
+        } else {
+            // Si pas d'articles, mettre la somme à 0
+            $add->articles_qty = 0;
+            $add->total_price = 0;
+        }
+
+        // Sauvegarde les valeurs calculées
+        $add->save();
             
 
             return response()->json([
@@ -60,6 +70,7 @@ class CategorieController extends Controller
         $categorie = Categorie::find($id);
 
         if ($categorie) {
+            $categorie->article()->delete();
             $categorie->delete();
             return redirect()->back()->with('success', 'Catégorie supprimée avec succès');
         } else {
@@ -111,6 +122,8 @@ public function update(Request $request, $id)
     }
 }
 
+
+
 }
 
 /*
@@ -119,3 +132,4 @@ $categorie->articles_qty = $categorie->article()->sum('quantity');
 $categorie->total_price = $categorie->article()->sum('total_price');
 $categorie->save();
 */
+

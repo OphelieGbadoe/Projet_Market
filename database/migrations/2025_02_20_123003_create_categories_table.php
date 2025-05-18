@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('photo'); 
             $table->string('name');
             $table->integer('articles_qty')->default(0);
-            $table->float('total_price')->default(0);
+            $table->BigInteger('total_price')->default(0);
             $table->longText('comment');
             $table->timestamps();
         });

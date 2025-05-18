@@ -67,8 +67,8 @@
                                                 alt="Image de la catégorie"
                                                 loading="lazy" /> </td>
                                         <td>{{$categorie->name}}</td>
-                                        <td>{{ $categorie->total_quantity ?? 0 }}</td>
-                                        <td>{{ $categorie->total_price ?? 0 }}</td>
+                                        <td>{{ number_format($categorie->total_quantity ?? 0) }}</td>
+                                        <td>{{number_format ($categorie->total_price ?? 0) }}</td>
                                         <td>{{$categorie->comment}}</td>
                                         <td>
                                             <div style="display:flex; gap:1rem; align-items:center" class="flex items-center space-x-4 text-sm">
@@ -129,12 +129,14 @@
             <div class="mb-3">
                 <label for="category-name" class="form-label">Nom de la catégorie</label>
                 <input type="text" class="form-control" id="category-name" name="name" required>
+                <small id="category-name-error" class="text-danger" style="display:none;"></small>
             </div>
             <div class="mb-3">
                 <label for="category-comment" class="form-label">Commentaire</label>
                 <textarea class="form-control" id="category-comment" name="comment" rows="3"></textarea>
+                <small id="category-comment-error" class="text-danger" style="display:none;"></small>
             </div>
-            <input type="text" class="form-control" id="category-id" name="name" style="display: none;">
+            <input type="text" class="form-control" id="category-id" name="id" style="display: none;">
             <button type="submit" id="but" class="btn btn-primary">Enregistrer</button>
 
         </form>
@@ -167,26 +169,7 @@
 </div>
 
 
-<!-- Modal de confirmation de modification -->
 
-<div class="modal fade" id="updateModal" tabindex="-1" aria-labelledby="updateModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="updateModalLabel">Confirmation de modification</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                Êtes-vous sûr de vouloir modifier cette catégorie ?
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Annuler</button>
-                <button type="button" class="btn btn-primary" id="confirmUpdateButton">Modifier</button>
-
-            </div>
-        </div>
-    </div>
-</div>
 
 
 <!--**********************************

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use App\Models\Notification;
 
 class RegisteredUserController extends Controller
 {
@@ -60,6 +61,13 @@ class RegisteredUserController extends Controller
         //     // Ajouter l'URL de l'image à l'utilisateur
           $user->photo = Storage::url($path);
          $user->save(); // Sauvegarder les changements
+
+          // Vérifier si un nouvel utilisateur s'est inscrit
+if ($user) {
+    Notification::create([
+        'message' => " {$user->name} s'est inscrit.",
+    ]);
+}
       }
 
 

@@ -6,14 +6,21 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Http\Request;
 use App\Models\Article;
 use App\Models\Categorie;
+use App\Models\Notification;
 
 class ArticleController extends Controller
 {
     //
     public function show()
     {
-             
-               return view('gestionnaire.article');
+                // Récupérer les 5 dernières notifications
+    $notifications = Notification::latest()->take(5)->get(); 
+
+    // Retourner la vue et partager les notifications
+    return view('gestionnaire.article', compact('notifications'))
+           ->with('notifications', $notifications);
+   
+
     }
 
 
@@ -24,8 +31,8 @@ class ArticleController extends Controller
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
                 'quantity' => 'required| integer',
-                'unity_price' => 'required| integer',
-                'total_price' => 'required| integer',
+                'unity_price' => 'required|integer',
+                'total_price' => 'required|integer',
                 'comment' => 'required|string|max:255',
                 'categorie' => 'required|exists:categories,id',
                 'statut' => 'required|string|max:255',
@@ -50,6 +57,14 @@ class ArticleController extends Controller
             // Save the updated category to the database
             try{
             $add->save();
+
+            // Vérifier si la quantité est à 0
+if ($add->quantity == 0) {
+    Notification::create([
+        'message' => "Le stock de l'article '{$add->name}' est épuisé.",
+    ]);
+}
+
 
             $categorie = $add->categorie;
             return response()->json([
@@ -76,7 +91,7 @@ class ArticleController extends Controller
      
 
            
-        }
+    }
 
         public function Index()
         {
@@ -92,30 +107,64 @@ class ArticleController extends Controller
 
         if ($article) {
             $article->delete();
-            return redirect()->back()->with('success', 'Article supprimée avec succès');
+            return redirect()->back()->with('success', 'Article supprimé avec succès');
         } else {
             return redirect()->back()->with('error', 'Article non trouvée');
         }
     }
-}
 
-
-
-/* pour pouvoir modifié le champs qty total dans la table categories 
-public function update(Request $request, $id)
+    public function update(Request $request, $id)
 {
-    $article = Article::findOrFail($id);
-    $article->update([
-        'quantity' => $request->input('quantity'),
-        // ... autres champs
+    try {
+        // chercher la categorie
+        $article = Article::findOrFail($id);
+        // Valider les infos
+        $validatedData = $request->validate([
+                'name' => 'required|string|max:255',
+                'quantity' => 'required| integer',
+                'unity_price' => 'required| integer',
+                'total_price' => 'required| integer',
+                'comment' => 'required|string|max:255',
+                'categorie' => 'required|exists:categories,id',
+                'statut' => 'required|string|max:255',
+        ]);
+      
+
+        // modif article
+
+        $article ->name = $validatedData['name'];
+         $article ->quantity = $validatedData['quantity'];
+         $article ->unity_price = $validatedData['unity_price'];
+         $article ->total_price = $validatedData['total_price'];
+         $article ->comment = $validatedData['comment'];
+         $article->categorie_id = $validatedData['categorie'];
+         $article->statut = $validatedData['statut'];
+
+        // enregistrer
+        $article->save();
+
+        // Vérifier si la quantité est à 0
+if ($article->quantity == 0) {
+    Notification::create([
+        'message' => "Le stock de l'article '{$article->name}' est épuisé.",
     ]);
-
-    // 🔁 Met à jour les infos dans la catégorie
-    $categorie = $article->categorie;
-    $categorie->articles_qty = $categorie->article()->sum('quantity');
-    $categorie->total_price = $categorie->article()->sum('total_price');
-    $categorie->save();
-
-    return response()->json(['success' => true, 'message' => 'Article mis à jour']);
 }
- */
+
+
+        // retourner la reponse
+        return response()->json([
+            'success' => true,
+            'message' => 'Article mise à jour avec succès!',
+            'categorie' => $article,
+        ]);
+    } catch (\Exception $e) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Erreur lors de l\'ajout: ' . $e->getMessage(),
+        ], 500);
+    }
+}
+}
+
+
+

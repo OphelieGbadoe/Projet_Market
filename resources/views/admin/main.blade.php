@@ -236,7 +236,7 @@ Administrateur - BEST ELECTRONICS MARKET
 								</svg>
 							</div>
 							<div class="total-projects ms-3">
-								<h3 class="text-purple count">5282k</h3>
+								<h3 class="text-purple count">{{ $articleCount }}</h3>
 								<span>Articles</span>
 							</div>
 						</div>
@@ -259,7 +259,7 @@ Administrateur - BEST ELECTRONICS MARKET
 								</svg>
 							</div>
 							<div class="total-projects ms-3">
-								<h3 class="text-danger count">5,855k</h3>
+								<h3 class="text-danger count">{{ $factureCount }}</h3>
 								<span>Ventes</span>
 							</div>
 						</div>
